@@ -26,6 +26,8 @@ The reason we provide these files is because we need to make sure that we instan
 
 http://stackoverflow.com/questions/12732042/explicit-specialization-of-stditerator-traitschar-after-instantiation-c
 
+#Contributing to Stan Math
+See: https://github.com/stan-dev/math/wiki/Introduction-to-Stan-Math-for-New-Developers
 
 # Where do I create a new issue
 
