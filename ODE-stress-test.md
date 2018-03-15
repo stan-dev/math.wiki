@@ -2,6 +2,7 @@
 
 @wds15 provided a good test that shows difference in speed without differences in behavior. We should include this in performance monitoring at some point in the future. It was also used to find a bug in the implementation.
 
+`test/unit/math/rev/mat/functor/integrate_ode_bdf_stress_test.cpp`
 ```
 #include <stan/math/rev/mat.hpp>
 #include <boost/random.hpp>
