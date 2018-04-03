@@ -1,3 +1,7 @@
+# Outdated
+
+This page is left as a source for a number of useful pointers. In the meantime the stiff CVODES integration system has be reconfigured to use the coupled_ode_system from the non-stiff integration system (with >=2.18). So all is in a single design wrt to how the necessary ODE equations are formed.
+
 # Overview
 
 We're trying to change the implementation of the ODE system for a few reasons. One of them will be for an advanced user to provide analytic Jacobians in C++. The goal will be for this to serve as both a functional and technical spec.
