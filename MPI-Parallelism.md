@@ -32,7 +32,7 @@ MPI is not supported on Windows at this time.
 
 ## Note on Boost
 
-Stan builds it's own `boost.mpi` & `boost.serialization` libraries and installs these into its library subfolder. If the operating system provides these Boost libraries and it's required to use them, there is additional configuration that needs to be done (through `make/local`) to use that installation.
+Stan builds it's own `boost.mpi` and `boost.serialization` libraries and installs these into its library subfolder. If the operating system provides these Boost libraries and it's required to use them, there is additional configuration that needs to be done (through `make/local`) to use that installation.
 
 # Setting up the Math library with MPI
 
