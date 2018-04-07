@@ -6,7 +6,7 @@ Once this is set `stan-math` will use the C++11 `thread_local` facility such tha
 
 # Requirements
 
-A fully C++11 compliant compiler which supports the `thread_local` keyword. Below you find for each operating system what is known to work. Known to work configurations refers to run successfully by developers.
+Threading support requires a fully C++11 compliant compiler which has a working `thread_local` implementation. Below you find for each operating system what is known to work. Known to work configurations refers to run successfully by developers.
 
 The compiler support for the C++11 `thread_local` keyword for the major open-source compilers is available since these versions:
 
