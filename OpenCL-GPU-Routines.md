@@ -1,4 +1,4 @@
-[OpenCL](https://www.khronos.org/opencl/) is an open-source language for writing algorithms which utilize General Processing Unit (GPU) hardware. Stan uses OpenCL to parallelize the calculation of the Cholesky Decomposition and it's derivative. Other routines will be available in the future. These routines are suitable for programs which require solving large `NxM` matrices (`N>600`) such as algorithms that utilize large covariance matrices. 
+[OpenCL](https://www.khronos.org/opencl/) is an open-source framework for writing programs that utilize a platform with heterogeneous hardware. Stan uses OpenCL to design the GPU routines for the Cholesky Decomposition and it's derivative. Other routines will be available in the future. These routines are suitable for programs which require solving large `NxM` matrices (`N>600`) such as algorithms that utilize large covariance matrices. 
 
 # Requirements
 
