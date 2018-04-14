@@ -2,11 +2,17 @@
 
 # Requirements
 
-Users must have a valid OpenCL driver installed on their computer and a compiler which supports compilation of OpenCL. Mac's should already have the OpenCL driver installed. While the GPU code has not been tested on windows, you can attempt to run the program by installing the OpenCL drivers as specified in [this guide](https://streamhpc.com/blog/2015-03-16/how-to-install-opencl-on-windows/). Ubuntu users can install the OpenCL driver available in `ocl-icd-opencl-dev` through
+Users must have a valid OpenCL driver installed on their computer and a compiler which supports compilation of OpenCL. Mac's should already have the OpenCL driver installed. While the GPU code has not been tested on windows, you can attempt to run the program by installing the OpenCL drivers as specified in [this guide](https://streamhpc.com/blog/2015-03-16/how-to-install-opencl-on-windows/). You can check if you system is set up properly using the `clinfo` program. Ubuntu users with an Nvidia device can get the OpenCL driver through the `nvidia-cuda-toolkit` using
 
 ```bash
-sudo apt update
-sudo apt install libclc-amdgcn mesa-opencl-icd clinfo
+apt update
+apt install nvidia-cuda-toolkit clinfo
+```
+
+Those with AMD devices can install the OpenCL driver available through
+
+```bash
+apt install -y libclc-amdgcn mesa-opencl-icd clinfo
 ```
 
 Users can check that their installation is valid by running the [clinfo](https://github.com/Oblomov/clinfo).
