@@ -6,7 +6,7 @@ Users must have a valid OpenCL driver installed on their computer and a compiler
 
 ```bash
 sudo apt update
-sudo apt install ocl-icd-opencl-dev clinfo
+sudo apt install libclc-amdgcn mesa-opencl-icd clinfo
 ```
 
 Users can check that their installation is valid by running the [clinfo](https://github.com/Oblomov/clinfo).
