@@ -15,7 +15,15 @@ Those with AMD devices can install the OpenCL driver available through
 apt install -y libclc-amdgcn mesa-opencl-icd clinfo
 ```
 
-Users can check that their installation is valid by running the [clinfo](https://github.com/Oblomov/clinfo).
+If your device is not supported by the current drivers available you can try Paulo Miguel [PPA](https://laanwj.github.io/2016/05/06/opencl-ubuntu1604.html)
+
+```bash
+add-apt-repository ppa:paulo-miguel-dias/mesa 
+apt-get update
+apt-get install libclc-amdgcn mesa-opencl-icd
+```
+
+Users can check that their installation is valid by running [clinfo](https://github.com/Oblomov/clinfo).
 
 # Setting up the Math Library to run with a GPU
 
