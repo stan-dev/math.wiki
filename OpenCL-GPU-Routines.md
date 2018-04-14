@@ -46,5 +46,5 @@ where the user will replace ${CHOSEN_INDEX} with the index of the device and pla
 Once you have done the above step, `runTests.py` should execute with the GPU enabled. All tests will match the phrase `*_opencl_*` and tests can be filtered such as
 
 ```bash
-./runTests.py tests/unit -f opencl
+./runTests.py test/unit -f opencl
 ```
