@@ -34,3 +34,7 @@ With `clang` on linux there are issues during the linking step of programs. A so
 # Windows
 
 The RTools with GNU g++ 4.9.1 should support the `thread_local` keyword, but no developer has yet run this configuration.
+
+# Developer Notes
+
+For `g++` it should be admissible to use the `-fno-extern-tls-init` option which should reduce the overhead due to the use of a `thread_local` variable (the AD stack is only accessed within the translational unit defining it). Needs investigation.
