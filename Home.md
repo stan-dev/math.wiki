@@ -9,7 +9,7 @@ This wiki is meant for two audiences: users and developers. It is currently a wo
 | User Resources                                  | Developer Resources                                  |
 |-------------------------------------------------|------------------------------------------------------|
 | How to use the Stan Math Library.               | Implementation details and how to contribute.        |
-| [Quick Start](Quick-Start.md)                   | [Developer Doc](Developer-Doc.md)                    |
+| [Quick Start](Quick-Start)                      | [Developer Doc](Developer-Doc)                    |
 
 
 ## Questions?
@@ -19,4 +19,3 @@ If you have any questions, please feel free to ask on the [Stan forums](http://d
 Additional resources:
 - arXiv paper describing implementation details for reverse-mode: "[The Stan Math Library: Reverse-Mode Automatic Differentiation in C++](https://arxiv.org/abs/1509.07164)"
 - C++ doxygen documentation: <http://mc-stan.org/math/>
-
