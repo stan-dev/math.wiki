@@ -169,17 +169,25 @@ namespace stan {
     Eigen::VectorXd foo(const Eigen::VectorXd& x) {
       return bar::foo(x);
     }
-    Eigen::Matrix<var, -1, 1> foo(const Eigen::Vector<var, -1, 1>& x) {
-      Eigen::VectorXd a = value_of(x);
-      Eigen::MatrixXd J = foo_jacobian(a);
-      Eigen::Matrix<var, -1, 1> result(a.rows());
-      std::vector<double> grads(x.rows());
-      for (int i = 0; i < a.rows(); ++i) {
-        for (int j = 0; j < a.rows(); ++j)
-          grads(j) = J(i, j);
-        result(i) = precomputed_gradients(a(i), x, grads);
+    Eigen::Matrix<var, -1, 1> foo(const Eigen::Matrix<var,-1,1>& x,
+                                  std::ostream* pstream__) {
+      // extract parameter values from x
+      const var * x_data = x.data();
+      int x_size = x.size();
+      vector<var> x_std_var(x_data, x_data + x_size );
+      VectorXd a = value_of( x );
+
+      // evaluate f
+      VectorXd f_val = bar::foo(a);
+      // f_val_jacobian[i][j] is the partial derivative of f_i w.r.t. parameter j
+      vector<vector<double>> f_val_jacobian = bar::foo_jacobian(a);
+
+      int f_size = f_val_jacobian.size();
+      Eigen::Matrix<var, -1, 1> f_var_jacobian(f_size);
+      for (int i=0; i < f_size; i++) {
+        f_var_jacobian(i) = precomputed_gradients(f_val(i), x_std_var, f_val_jacobian[i]);
       }
-      return result;
+      return f_var_jacobian;
     }
   }
 }
