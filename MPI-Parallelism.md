@@ -1,6 +1,6 @@
 The [message passing interface (MPI)](https://en.wikipedia.org/wiki/Message_Passing_Interface) allows the exchange of messages between different processes. We can use MPI to parallelize the computation of a single log probability computation by using multiple processes. Since each process is *independent* of all other processes, we can run automatic differentiation (AD) in parallel by providing each process its own AD stack, then combining in a synchronized step which fits into the Math library's AD design.
 
-The target audience for MPI are those with large computer clusters. For users looking for parallel computation on a single computer, please turn to a (threading based approach)[Threading Support], which is easier to use and provides similar performance gains.
+The target audience for MPI are those with large computer clusters. For users looking for parallel computation on a single computer, please turn to a [[threading based approach|Threading Support]], which is easier to use and provides similar performance gains.
 
 # Requirements
 
