@@ -8,7 +8,7 @@ A base MPI installation must be installed on the system. See the [instructions f
 
 Stan supports MPI on Mac OS X and Linux. **Windows is not supported at the moment.**
 
-For Mac OS X and Linux, any MPI installation that works with `boost.mpi` is supported. However, the Math library is only tested with the `mpich` implementation.
+For Mac OS X and Linux, any MPI installation that works with `boost.mpi` is supported. The two major open-source base MPI implementations are `mpich` and `openMPI`. The Math library is tested with these two implementations while others supported by `boost.mpi` may work as well.
 
 The base MPI installation provides the command line tools
 + `mpicxx`: The recommended  compiler command to use when building any MPI application.
@@ -34,6 +34,12 @@ MPI is not supported on Windows at this time.
 
 Stan builds it's own `boost.mpi` and `boost.serialization` libraries and installs these into its library subfolder. If the operating system provides these Boost libraries and it's required to use them, there is additional configuration that needs to be done (through `make/local`) to use that installation.
 
+Moreover, the boost libraries are build using the boost build system. Boost build will attempt to auto-detect the MPI installation specifics on your system and the toolset to use. Should boost's auto-detect fail or a specific configuration be required, then users can configure the boost build system through the configuration file `stan-math/lib/boost_1.xx.x/user_config.jam` manually as needed.
+
+## Note on compilers used
+
+We strongly recommend to use the `mpicxx` command to build any program using MPI within Math. While it is possible to change the compiler used with these commands (openMPI has a `-cxx=` option, for example), this can only be done with great caution. The complication is that during compilation of the base MPI libraries the exact bit representation of each type is analyzed and strong deviations due to compiler changes may lead to unexpected behavior. In case of compiler mismatch between the base MPI libraries and `boost.mpi` (and Math) changes in the compiler ABI can lead to unexpected segfaults. Therefore, we recommend to use the `mpicxx` as compiler and do not recommend to deviate from the compiler used to build MPI. Often this means to use the system default compiler which may be rather old and not ideal for Stan. In such cases a more modern gcc (if gcc is the system compiler) can be considered as long as no ABI changes are known.
+
 # Setting up the Math library with MPI
 
 Stan uses the `boost.mpi` library to interface with the installed MPI implementation. `boost.mpi` is built automatically by the Math library when the Math library is configured for MPI. To configure MPI for the Math library, please proceed ass follows:
@@ -45,7 +51,7 @@ Stan uses the `boost.mpi` library to interface with the installed MPI implementa
 STAN_MPI=true
 CC=mpicxx
 ```
-3. Optional: instead of using `CC=mpicxx`, the user can specify the compiler with the proper compiler and linker options needed to build an MPI enabled binary (the command `mpicxx -show` displays for `mpich` what is executed / `openmpi` uses `mpicxx -show-me`).
+3. Optional: instead of using `CC=mpicxx`, the user can specify the compiler with the proper compiler and linker options needed to build an MPI enabled binary (the command `mpicxx -show` displays for `mpich` what is executed / `openmpi` uses `mpicxx -show-me`), but please read the note on compilers above.
 4. Clean all binaries. After changing configuration through `make/local`, all the tests should be rebuilt. Please type:
 ```
 make clean-all
