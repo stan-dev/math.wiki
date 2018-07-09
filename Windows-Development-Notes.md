@@ -44,6 +44,7 @@ Running main() from gtest_main.cc
 Autodetection in the build system may fail, so one may need to create a `local` file under `make` to help. The wiki authors do recognize that technically `CC` should be `gcc`.
 ```
 CC=g++
+CXX=g++
 BIT=32
 ```
 If the test suite isn't built first, client code using numerical integration routines such as `integrate_ode_bdf` may fail to link because the libraries haven't been built yet. Obviously these files and directories would need to be added to the downstream project makefile's LDLIBS variable, or equivalent.
