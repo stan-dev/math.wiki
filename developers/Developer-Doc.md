@@ -179,7 +179,7 @@ BOOST = ~/boost
 
 # Running tests
 
-To run tests, you will need a copy of the Math library, a C++ compiler, make, and python (for the test script).
+To run tests, you will need a copy of the Math library, a C++ compiler, make, and python 2.x (for the test script).
 
 To run the unit tests, type:
 ```
