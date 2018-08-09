@@ -68,14 +68,17 @@ The second step is optional but recommended. This step creates an independent co
     conda create -n cmdstan
     
     # activate conda virtual environment
-    # following step needs to be done everytime one opens cmd.exe
+    # following step needs to be done every time one opens cmd.exe
     conda activate cmdstan
 
 ##### 3. Install C++ compiler and gnu findutils.
 
     conda install m2w64-toolchain m2-findutils -c msys2
 
-m2w64-toolchain will contains a set of unix building tools; e.g. `gcc`, `g++` and `make`. The installed `make` is named as `mingw32-make`.
+m2w64-toolchain will contain a set of unix building tools; e.g. `gcc`, `g++` and `make`. The installed `make` is named as `mingw32-make`.
 The findutils fix the error that comes from the default `find.exe`, which is a Windows tool and not compatible with make.
 
-After this the user has a working C++ compiler and can go forward with the other instructions.
+After this, the user has a working C++ compiler and can go forward with the other instructions.
+
+    cd cmdstan_path
+    mingw32-make build -j4
