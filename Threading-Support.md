@@ -39,3 +39,43 @@ Known NOT to work:
 - RTools for Windows with GNU g++ 4.9.1 compiles all code of a Stan program when threading is turned on, but the generated program terminates without sampling.
 
 RTools for Windows is currently being upgraded and we hope that a future version based on newer compilers will work fine.
+
+### MingW-w64 toolchain with the conda package manager
+
+Following notes describe the process of installing MingW-w64 compiler toolchain with the conda package manager. For conda see https://conda.io/docs/
+
+##### 1. Install the conda package manager
+
+At first, the user needs to download and install conda package manager. This can be done by installing either the Anaconda distribution or the Miniconda package.
+
+https://www.anaconda.com/download/
+
+https://conda.io/miniconda.html
+
+At setup, there is an option to add conda to the PATH and if user wants to use conda from the cmd.exe this needs to be selected. Other way to enable conda on cmd.exe is to run `activate.bat` script in the conda installation location.
+
+    # e.g.
+    C:\Users\username\miniconda3\Scripts activate base
+
+To see different environments run:
+
+    conda env list
+
+##### 2. Create conda virtual environment [OPTIONAL]
+
+The second step is optional but recommended. This step creates an independent conda virtual environment.
+
+    conda create -n cmdstan
+    
+    # activate conda virtual environment
+    # following step needs to be done everytime one opens cmd.exe
+    conda activate cmdstan
+
+##### 3. Install C++ compiler and gnu findutils.
+
+    conda install m2w64-toolchain m2-findutils -c msys2
+
+m2w64-toolchain will contains a set of unix building tools; e.g. `gcc`, `g++` and `make`. The installed `make` is named as `mingw32-make`.
+The findutils fix the error that comes from the default `find.exe`, which is a Windows tool and not compatible with make.
+
+After this the user has a working C++ compiler and can go forward with the other instructions.
