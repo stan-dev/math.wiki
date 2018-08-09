@@ -40,7 +40,7 @@ Known NOT to work:
 
 RTools for Windows is currently being upgraded and we hope that a future version based on newer compilers will work fine.
 
-### MingW-w64 toolchain with the conda package manager
+#### MingW-w64 toolchain with the conda package manager
 
 Following notes describe the process of installing MingW-w64 compiler toolchain with the conda package manager. For conda see https://conda.io/docs/
 
@@ -75,7 +75,7 @@ The second step is optional but recommended. This step creates an independent co
 
     conda install m2w64-toolchain m2-findutils -c msys2
 
-m2w64-toolchain will contain a set of unix building tools; e.g. `gcc`, `g++` and `make`. The installed `make` is named as `mingw32-make`.
+m2w64-toolchain will contain a set of unix building tools; e.g. `gcc`, `g++` and `make`. The installed `make` is named as `mingw32-make`. This package will also contain `winpthreads` which enables posix threading on Windows.
 The findutils fix the error that comes from the default `find.exe`, which is a Windows tool and not compatible with make.
 
 After this, the user has a working C++ compiler and can go forward with the other instructions.
