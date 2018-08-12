@@ -78,7 +78,14 @@ The second step is optional but recommended. This step creates an independent co
 m2w64-toolchain will contain a set of unix building tools; e.g. `gcc`, `g++` and `make`. The installed `make` is named as `mingw32-make`. This package will also contain `winpthreads` which enables posix threading on Windows.
 The findutils fix the error that comes from the default `find.exe`, which is a Windows tool and not compatible with make.
 
-After this, the user has a working C++ compiler and can go forward with the other instructions.
+After this, the user has a working C++ compiler.
+
+To enable C++ exception handling user needs to add `-fexceptions` flag to `make/local` file. `-DSTAN_THREADS` can be added at the same step.
+
+    CXXFLAGS+=-fexceptions
+    CXXFLAGS+=-DSTAN_THREADS
+
+After this user can go forward with the other instructions.
 
     cd cmdstan_path
     mingw32-make build -j4
