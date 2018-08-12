@@ -82,8 +82,8 @@ After this, the user has a working C++ compiler.
 
 To enable C++ exception handling user needs to add `-fexceptions` flag to `make/local` file. `-DSTAN_THREADS` can be added at the same step.
 
-    CXXFLAGS+=-fexceptions
-    CXXFLAGS+=-DSTAN_THREADS
+    CXXFLAGS += -fexceptions
+    CXXFLAGS += -DSTAN_THREADS
 
 After this user can go forward with the other instructions.
 
