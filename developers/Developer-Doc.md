@@ -131,7 +131,7 @@ Feel free to review a narrow part of the pull request. By that, I mean one of th
 
 1. Before starting, review the linked Math issue. That issue should describe what should happen. The pull request will be how that happens.
 2. Wait for the continuous integration to complete and pass. If the tests don't pass, the rest is optional.
-3. Review the pull request text: 
+3. Review the pull request text:
     1. If any of the checklist is missing, please reject the pull request by leaving a comment for the submitter. If there's no response after some time, please close the pull request.
     2. If the checklist is complete, read the description of the pull request. If the description of the fix doesn't seem right, comment on the pull request.
     3. If the description of the tests don't seem like they are enough to keep the technical debt down, comment on the pull request asking for more tests. If you can, ask for specific tests.
@@ -192,7 +192,7 @@ These are the rest of the variables that can be set:
     - `CXXFLAGS_OPENCL`: OpenCL-specific compiler flags
     - `CXXFLAGS_MPI`: MPI-specific compiler flags
 - C preprocessor flags
-    - `CPPFLAGS_LANG`: 
+    - `CPPFLAGS_LANG`:
     - `CPPFLAGS_WARNINGS`
     - `CPPFLAGS_BOOST`
     - `CPPFLAGS_EIGEN`
@@ -276,6 +276,11 @@ The easiest way to build and run tests is to use the `runTests.py` python script
 > ./runTests.py test/unit
 ```
 
+## Misc: Stan Testing
+
+The [Stan testing](https://github.com/stan-dev/stan/wiki/Testing-Stan-using-Gnu-Make-and-Python) process depends on the makefiles in Math.
+
+
 
 # Where do I create a new issue
 
@@ -291,7 +296,7 @@ Running tests in the Stan Math Library require these libraries, which are all in
 - Google Test
 - CppLint (optional)
 
-No additional configuration is necessary to start running with the default libraries. 
+No additional configuration is necessary to start running with the default libraries.
 
 If you want to use custom locations for the library locations, set these makefile variables:
 
@@ -367,5 +372,3 @@ To test headers,
 - Description of directory structure of the Stan source
 - Guidelines for what should be in the Stan code and what should be in user specific functions.
 - Walkthrough of how how to implement, something, required documentation, pull request process etc.
-
-
