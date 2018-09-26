@@ -150,7 +150,7 @@ Feel free to review a narrow part of the pull request. By that, I mean one of th
 
 # Building and Running Tests
 
-**Nota bene:** these build instructions are not in the released version yet. This is for v2.18.0++. Prior to this, the build instructions are similar, but not identical.
+**Nota bene:** these build instructions are not in the released version yet. This is for the `develop` branch (post v2.18.0. Prior to this, the build instructions are similar, but not identical.
 
 ## Overview
 
