@@ -49,9 +49,9 @@ Stan uses the `boost.mpi` library to interface with the installed MPI implementa
 2. Add these lines to the `make/local` file:
 ```
 STAN_MPI=true
-CC=mpicxx
+CXX=mpicxx
 ```
-3. Optional: instead of using `CC=mpicxx`, the user can specify the compiler with the proper compiler and linker options needed to build an MPI enabled binary (the command `mpicxx -show` displays for `mpich` what is executed / `openmpi` uses `mpicxx -show-me`), but please read the note on compilers above.
+3. Optional: instead of using `CXX=mpicxx`, the user can specify the compiler with the proper compiler and linker options needed to build an MPI enabled binary (the command `mpicxx -show` displays for `mpich` what is executed / `openmpi` uses `mpicxx -show-me`), but please read the note on compilers above.
 4. Clean all binaries. After changing configuration through `make/local`, all the tests should be rebuilt. Please type:
 ```
 make clean-all
