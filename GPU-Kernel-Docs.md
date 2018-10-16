@@ -1,1 +1,0 @@
-This Wiki page is used for kernel documentation for non-naive kernels that require a more thorough explanation accomponied with images, etc. This page is also used to host images that are linked in the code documentation so any changes to the existing image material MUST also be updated in the code.
