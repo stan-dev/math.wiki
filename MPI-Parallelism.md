@@ -61,7 +61,7 @@ Once the Math library is configured for MPI, the tests will be built with MPI. N
 
 # Running tests with MPI
 
-Once MPI is enabled, the `runTests.py` script will run all tests in an environment which resembles a MPI run. There are two types of tests:
+Once MPI is enabled, the `runTests.py` script in the `cmdstan/stan/lib/stan_math` directory will run all tests in an environment which resembles a MPI run. There are two types of tests:
 
 - conventional tests: This includes all unit tests which do not use any MPI parallelism. In order to run these tests in a MPI like way we compile these with the `mpicxx` command and execute them with the `mpirun` run command. However, we explicitly disable for these serial tests the use of multiple processes. That is, the `runTests.py` script executes the tests with `mpirun -np 1 test/unit/.../.../some_test`. Starting up multiple threads for serial only tests would lead to race conditions since these codes are not prepared for parallelism.
 
