@@ -15,6 +15,8 @@ This document serves as a guide for explaining the batch algorithms for lower tr
 
 This is what the recursive structure looks like:
 
+![](https://raw.githubusercontent.com/wiki/stan-dev/math/gpu/images/lower_tri_inv_overview.png)
+
 Several kernels are used to break the subdivision into “parts” (as written in the code) easier, and allows us to take the inverses. There are 3 steps and a helper kernel called “batch_identity,” up first. 
 
 ### `batch_identity(__global double* A, unsigned int batch_rows, unsigned int size)`
@@ -57,6 +59,8 @@ A is the input matrix and tmp_inv is the output of the batch_identity kernel. Af
 
 If TB is equal or larger than the input matrix `A`, the result of this kernel is the complete lower triangular inverse of `A`. 
 More often, `TB` is smaller than `A`. In that case this kernel calculates the inverse on the smaller blocks of A across the diagonal. An example of such an instance is given in the image below. `diagonal_inverse_lower_triangular` calculates the inverse in the blue colored triangles on the diagonal.
+
+![](https://raw.githubusercontent.com/wiki/stan-dev/math/gpu/images/diagonal_inverse_lower_triangular.png)
 
 This kernel is run with threads organized in a single dimension. If we want to calculate `N` blocks of size `TB` across the diagonal we spawn `N x TB` threads with `TB` used as the thread block size. We therefore have `N` blocks of threads.
 
@@ -125,15 +129,20 @@ If we calculate lower triangular inverses of `A1` and `A2` to get `C1` and `C2`,
 - `inverse_lower_tri_multiply`: Calculates `temp = C2*A3` and 
 - `negative_rect_lower_tri_multiply` Calculates `-temp*C1`.
 
+![](https://raw.githubusercontent.com/wiki/stan-dev/math/gpu/images/diagonal_inverse_lower_triangular_small.png)
 
 This is the simplest case for these steps. Generally, `diagonal_inverse_lower_triangular` computes more a larger number of inverses. For the example below, `inverse_lower_tri_multiply` and `negative_rect_lower_tri_multiply` are repeated 3 times. First to calculate the four submatrices labeled with 2 in parallel, then the two submatrices labeled with 3 and finally calculate the submatrix labeled with 4.
 
+![](https://raw.githubusercontent.com/wiki/stan-dev/math/gpu/images/lower_tri_inv_overview.png)
 
 Both kernels are executed using `(N, N, m)` threads, where `N` is the size of the input matrices (size of submatrices labeled 1 when calculating submatrices labeled with 2; size of submatrices 1 and 2 when calculating submatrices labeled with 3;...). m is the number of results that we need to calculate (4, 2 and 1 in the above case).
 
 Step 2 code ( code that is the same as in the multiply() kernel is omitted): 
 
 The code is explained in the below case, where we want to calculate 2 blue submatrices.
+
+![](https://raw.githubusercontent.com/wiki/stan-dev/math/gpu/images/lower_triangular_inverse_indices.png)
+
 
 ```
 // The ID of the resulting matrix. 
