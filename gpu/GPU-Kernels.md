@@ -1,5 +1,12 @@
 This is where you'll find information on the non-trivial OpenCL kernels. This documentation serves as a complement to the code documentation and holds the images that are linked in the code comments.
 
+The basic idea for the inverse calculation is explained [here](https://github.com/SteveBronder/stancon2018/blob/master/_Slides/StanCon.pdf).
+If we calculate lower triangular inverses of `A1` and `A2` to get `C1` and `C2`, we can calculate the remaining `C3` submatrix by calculating `C3 = -C2*A3*C1`. In Short:
+
+- `diag_inv`: Calculate `C1` and `C2`. 
+- `inv_lower_tri_multiply`: Calculates `temp = C2*A3` and 
+- `neg_rect_lower_tri_multiply` Calculates `-temp*C1`.
+
 This wiki is a work in progress. If you have suggestions or feel that any of the other OpenCL kernels need additional explanation, please mention it on our forums on.
 
 -----------------
@@ -32,7 +39,7 @@ Each thread in the organization assigns a single value in the batch. In order to
 
 The special case of `batch_identity(A, N, N*N)` executed on `(1, N, N)`threads creates a single identity matrix the size of `NxN` and is therefore equal to the basic identity kernel.
 
-The kernels code is straightforward. We first calculate which matrix is in the batch and which element in the matrix is assigned to the thread. batch_id is the ID of the matrix in the batch the thread is assigned to. batch_row and batch_col represent the row and column of the matrix in the batch.
+We first calculate which matrix is in the batch and which element in the matrix is assigned to the thread. batch_id is the ID of the matrix in the batch the thread is assigned to. batch_row and batch_col represent the row and column of the matrix in the batch.
 ```
 // id of the matrix in the batch the thread is assigned to
  
@@ -53,12 +60,12 @@ if (index < size) {
 }
 ```
 
-### `diagonal_inverse_lower_triangular(__global double* A, __global double* tmp_inv, int rows)`
+### `diag_inv(__global double* A, __global double* tmp_inv, int rows)`
 
 A is the input matrix and tmp_inv is the output of the batch_identity kernel. After the kernel is executed the input matrix A has lower triangular inverses calculated on submatrices on the diagonal: `[0:TB, 0:TB], [TB:2*TB, TB:2*TB], [2*TB:3*TB, 2*TB:3*TB], ...` where `TB` is the size of the thread block. 
 
 If TB is equal or larger than the input matrix `A`, the result of this kernel is the complete lower triangular inverse of `A`. 
-More often, `TB` is smaller than `A`. In that case this kernel calculates the inverse on the smaller blocks of A across the diagonal. An example of such an instance is given in the image below. `diagonal_inverse_lower_triangular` calculates the inverse in the blue colored triangles on the diagonal.
+More often, `TB` is smaller than `A`. In that case this kernel calculates the inverse on the smaller blocks of A across the diagonal. An example of such an instance is given in the image below. `diag_inv` calculates the inverse in the blue colored triangles on the diagonal.
 
 ![](https://raw.githubusercontent.com/wiki/stan-dev/math/gpu/images/diagonal_inverse_lower_triangular.png)
 
@@ -114,24 +121,17 @@ for (int i = max(k + 1, index); i < block_size; i++) {
  }
 ```
 
-### `inverse_lower_tri_multiply(__global double* A, __global double* temp, const int A_rows, const int rows)`
-### `negative_rect_lower_tri_multiply(__global double* A, __global double* temp, const int A_rows, const int rows)`
+### `inv_lower_tri_multiply(__global double* A, __global double* temp, const int A_rows, const int rows)`
+### `neg_rect_lower_tri_multiply(__global double* A, __global double* temp, const int A_rows, const int rows)`
 
-`inverse_lower_tri_multiply` and `negative_rect_lower_tri_multiply` are special cases of matrix multiplication. The differences of these 2 kernels compared to the multiply() kernel: 
+`inv_lower_tri_multiply` and `neg_rect_lower_tri_multiply` are special cases of matrix multiplication. The differences of these 2 kernels compared to the multiply() kernel: 
 - multiplying submatrices in the input matrix A
 - multiple matrix multiplications in parallel
 - optimizations due to lower triangular input (sub)matrices
 
-The basic idea that is also explained briefly [here](https://github.com/SteveBronder/stancon2018/blob/master/_Slides/StanCon.pdf), is shown in the image below.
-If we calculate lower triangular inverses of `A1` and `A2` to get `C1` and `C2`, we can calculate the remaining `C3` submatrix by calculating `C3 = -C2*A3*C1`. In Short:
-
-- `diagonal_inverse_lower_triangular`: Calculate `C1` and `C2`. 
-- `inverse_lower_tri_multiply`: Calculates `temp = C2*A3` and 
-- `negative_rect_lower_tri_multiply` Calculates `-temp*C1`.
-
 ![](https://raw.githubusercontent.com/wiki/stan-dev/math/gpu/images/diagonal_inverse_lower_triangular_small.png)
 
-This is the simplest case for these steps. Generally, `diagonal_inverse_lower_triangular` computes more a larger number of inverses. For the example below, `inverse_lower_tri_multiply` and `negative_rect_lower_tri_multiply` are repeated 3 times. First to calculate the four submatrices labeled with 2 in parallel, then the two submatrices labeled with 3 and finally calculate the submatrix labeled with 4.
+This is the simplest case for these steps. Generally, `diag_inv` computes more a larger number of inverses. For the example below, `inverse_lower_tri_multiply` and `neg_rect_lower_tri_multiply` are repeated 3 times. First to calculate the four submatrices labeled with 2 in parallel, then the two submatrices labeled with 3 and finally calculate the submatrix labeled with 4.
 
 ![](https://raw.githubusercontent.com/wiki/stan-dev/math/gpu/images/lower_tri_inv_overview.png)
 
