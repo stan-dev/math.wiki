@@ -1,6 +1,6 @@
 This is where you'll find information on the non-trivial OpenCL kernels. This documentation serves as a complement to the code documentation and holds the images that are linked in the code comments.
 
-The basic idea for the inverse calculation is explained [here](https://github.com/SteveBronder/stancon2018/blob/master/_Slides/StanCon.pdf).
+The basic idea for the inverse calculation is explained [here] (https://github.com/SteveBronder/stancon2018/blob/master/_Slides/StanCon.pdf) or in [the report](https://github.com/SteveBronder/stancon2018/blob/master/report.pdf).
 If we calculate lower triangular inverses of `A1` and `A2` to get `C1` and `C2`, we can calculate the remaining `C3` submatrix by calculating `C3 = -C2*A3*C1`. In Short:
 
 - `diag_inv`: Calculate `C1` and `C2`. 
