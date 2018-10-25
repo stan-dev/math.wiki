@@ -71,22 +71,6 @@ More often, `TB` is smaller than `A`. In that case this kernel calculates the in
 
 This kernel is run with threads organized in a single dimension. If we want to calculate `N` blocks of size `TB` across the diagonal we spawn `N x TB` threads with `TB` used as the thread block size. We therefore have `N` blocks of threads.
 
-`int index = get_local_id(0);`
-
-`group` identifies which block a thread is assigned to. Index is used to split the work inside a single thread block.
-```
-// group id for which block a thread is assigned to
-int group = get_group_id(0);
-int block_size = get_local_size(0);
-```
-`offset` is the offset used to access assigned elements in A, while `tmp_offset` denotes the offset inside the matrix with batched identities.
-```
-// used for assigning elements in A for thread
-int offset = group * block_size;
-// offset inside the matrix with batched identities
-int tmp_offset = group * block_size * block_size + index * block_size;
-```
-
 The following code is the sequential version of the forward substitution with the identity matrix as RHS. Only the innermost loops are parallelized. The rows are processed sequentially.
 
 This loop process all the rows
