@@ -71,40 +71,6 @@ More often, `TB` is smaller than `A`. In that case this kernel calculates the in
 
 This kernel is run with threads organized in a single dimension. If we want to calculate `N` blocks of size `TB` across the diagonal we spawn `N x TB` threads with `TB` used as the thread block size. We therefore have `N` blocks of threads.
 
-The following code is the sequential version of the forward substitution with the identity matrix as RHS. Only the innermost loops are parallelized. The rows are processed sequentially.
-
-This loop process all the rows
-```
-for (int k = 0; k < block_size; k++) {
-// The diagonal element is retrieved to factor
-double factor = A(offset + k, offset + k);
-/**
- * Each element under the diagonal of the RHS is divided by factor.
- * Each thread in a thread block does 1 division.
- * Threads that are assigned elements above the diagonal
- * skip this division.
- */
-if (index <= k) {
-     		tmp_inv[tmp_offset + k] /= factor;
-     }
-     // Wait for all threads to execute before proceeding.
-     barrier(CLK_LOCAL_MEM_FENCE);
-     
- 	// Each thread updates one column in the RHS matrix
-      // (ignores values above the diagonal).
-for (int i = max(k + 1, index); i < block_size; i++) {
-     		factor = A(offset + i, offset + k);
-     		tmp_inv[tmp_offset + i] -= tmp_inv[tmp_offset + k] * factor;
-     }
-	// Again wait for all the threads to finish processing.
- 	barrier(CLK_LOCAL_MEM_FENCE);
- }
- // Copy the results to the input matrix. Each thread copies one column.
- for (int j = 0; j < block_size; j++) {
- 	A(offset + j, offset + index) = tmp_inv[tmp_offset + j];
- }
-```
-
 ### `inv_lower_tri_multiply(__global double* A, __global double* temp, const int A_rows, const int rows)`
 ### `neg_rect_lower_tri_multiply(__global double* A, __global double* temp, const int A_rows, const int rows)`
 
