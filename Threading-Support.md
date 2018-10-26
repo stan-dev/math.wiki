@@ -38,5 +38,5 @@ With `clang` on linux there are issues during the linking step of programs which
 Known NOT to work:
 - RTools for Windows with GNU g++ 4.9.1 compiles all code of a Stan program when threading is turned on, but the generated program terminates without sampling.
 
-Thought to work:
+Works for me:
 - RTools 4.0 for Windows with a port of GNU g++ 8.2 see [here](https://github.com/stan-dev/rstan/wiki/Using-RStan-with-the-R-3.6.0-Prerelease-on-Windows) but that compiler can also be used with CmdStan 
