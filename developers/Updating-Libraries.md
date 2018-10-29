@@ -10,6 +10,7 @@ Stan depends on a few libraries. Here are instructions for updating the librarie
 - [Google Test](#google-test)
 - [OpenCL](#opencl)
 - [CppLint](#cpplint)
+- [Sundials](#sundials)
 
 ---
 
