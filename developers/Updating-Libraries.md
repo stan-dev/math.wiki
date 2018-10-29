@@ -30,7 +30,7 @@ To update one of these libraries, the steps are:
 2. Download the library source.
 3. Unpack the source into `lib/<library_name>_<version>`
 4. Modify the makefile reference to the library path. This will be found in `make/libraries` at the top of the file.
-4. Git remove the old source and git add the new source. Make a git commit that says "Updating <library> to version <version>".
+4. Git remove the old source and git add the new source. Make a git commit that says `"Updating <library> to version <version>"`.
 5. Follow any specific instuctions for updating the particular library below. If the instructions call for pruning without modification, feel free to do that before making the commit.
 6. Git commit the new changes.
 7. Test to make sure everything still works. Please `make-clean-all` first. The makefiles aren't designed to find files when they have moved locations.
