@@ -9,7 +9,8 @@ This wiki is meant for two audiences: users and developers. It is currently a wo
 | User Resources                                  | Developer Resources                                  |
 |-------------------------------------------------|------------------------------------------------------|
 | How to use the Stan Math Library.               | Implementation details and how to contribute.        |
-| [Quick Start](Quick-Start)                      | [Developer Doc](Developer-Doc)                    |
+| [Quick Start](Quick-Start)                      | [Developer Doc](Developer-Doc)                       |                                                 |                                                 | [Updating Libraries](Updating-Libraries)             |
+
 
 
 ## Questions?
