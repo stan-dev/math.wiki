@@ -36,7 +36,7 @@ To update one of these libraries, the steps are:
 7. Test to make sure everything still works. Please `make-clean-all` first. The makefiles aren't designed to find files when they have moved locations.
 8. Git push and create a pull request.
 
-Once it goes through the continuous integration, we can merge the pull request into `develop`.
+Once it goes through the continuous integration, we can merge the pull request into `develop`. Please also update the library version number as listed in the `README.md` of `stan-math`.
 
 # Boost
 
@@ -77,3 +77,7 @@ This is the only modification that is necessary.
 # CppLint
 
 `std::logic_error("Section not yet written.")`
+
+# Sundials
+
+All instances of `*printf` need to be replaced by calls to the respective stan macros which allow disabling these output commands easily (please check how it is currently done and update this wiki).
