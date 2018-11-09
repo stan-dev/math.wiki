@@ -26,6 +26,8 @@ Install `mpich` from MacPorts or homebrew.
 
 The package distribution system on your version of linux should have pre-built `mpich` (or `openmpi`) available.
 
+In addition to that, you must have the following packages installed (Ubuntu package names listed): `python-dev, libxml2-dev, libxlst-dev`, and you may be required to add the following to your `make/local`: `LDLIBS+=-lpthread`.
+
 ## Installation on Windows
 
 MPI is not supported on Windows at this time.
