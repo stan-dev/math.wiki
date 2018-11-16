@@ -12,7 +12,7 @@ Threading support requires a fully C++11 compliant compiler which has a working 
 
 The compiler support for the C++11 `thread_local` keyword for the major open-source compilers is available since these versions:
 
-- GNU g++ 4.8.1, [see here](https://gcc.gnu.org/projects/cxx-status.html); please also add `-pthreads` to the `CXXFLAGS` variable
+- GNU g++ 4.8.1, [see here](https://gcc.gnu.org/projects/cxx-status.html); please also add `-pthread` to the `CXXFLAGS` variable
 - clang++ 3.3, [see here](https://clang.llvm.org/cxx_status.html)  
   Note: clang + linux long had issues with `thread_local` which should be fixed with clang >=4.0
 
