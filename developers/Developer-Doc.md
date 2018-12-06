@@ -11,6 +11,7 @@ This wiki is a work in progress. If you have suggestions, please update the wiki
 - [Contributing](#contributing)
 - [Code Review Guidelines](#code-review-guidelines)
 - [Building and Running Tests (makefile documentation)](#building-and-running-tests)
+- [Questions](#questions)
 
 -----------------
 
@@ -348,6 +349,22 @@ To test headers,
 ```
 > make test-headers
 ```
+
+--------
+# Questions
+
+This would have been an "faq," but nothing really gets asked frequently. We'll just collect thoughts on the Math library here.
+
+## How do we keep consistent behavior in the Math library?
+As of v2.18 (12/2018).
+
+We try to keep the behavior of the functions in the Math library consistent for edge cases. Unfortunately, we implemented a lot of functions before we started realizing we should be consistent. That said, we prefer backwards compatibility to consistency -- we shouldn't change behavior until we get to a major version change. If we throw, we want well-formed messages because they do get passed back to the user from within Stan.
+
+We follow these rules in order:
+1. Existing functions should maintain their behavior.
+2. Use the standard library's behavior. That means that we should be using the standard library functions for math if it exists.
+3. Use Boost's math functions. If the error messages aren't nice, find some way to provide nice error messages.
+
 
 --------
 ### Future topics to cover
