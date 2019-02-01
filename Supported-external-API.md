@@ -7,4 +7,5 @@ Here are the parts of the Math library that we regularly use and test and consid
 5. Single-threaded, or parallelism via `map_rect`.
 
 References:
+
 0. https://discourse.mc-stan.org/t/what-is-the-supported-external-api-of-the-math-library/7438
