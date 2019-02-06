@@ -36,7 +36,8 @@ Yes. Will be handled like the MPI shared libraries with rpath coding.
     * Test current default Mac XCode clang, Works, yes.
     * Test on current default Linux compiler; Works, yes.
 * How much time does this add to compiling the first model with:
-    * RStan? Will add that in a bit.
+   35s compile time without build paralellization; 11s with 4 cores
+    * RStan? Not applicable (Windows & Mac use binaries)
     * CmdStan? Same story.
     * What about subsequent compile times? It adds an additional shared linking step. Don't know how much (not a lot is my guess).
 * Where do we want to use this? Does any other source code need to change? The math library needs changes and the interfaces need build system changes.
