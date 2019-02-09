@@ -9,7 +9,7 @@ Users must have suitable hardware (e.g. Nvidia or AMD gpu), valid OpenCL driver,
 ## Linux
 The following guide is for Ubuntu, but it should be similar for any other Linux distribution. You should have the GNU compiler suite or clang compiler installed beforehand.
 
-Install the Nvidia CUDA toolkit and clinfo tool if you have a Nvidia GPU
+Install the Nvidia CUDA toolkit and clinfo tool if you have an Nvidia GPU
 ```bash
 apt update
 apt install nvidia-cuda-toolkit clinfo
@@ -32,20 +32,33 @@ apt-get install libclc-amdgcn mesa-opencl-icd
 ## MacOS
 Mac's should already have the OpenCL driver installed if you have the appropriate hardware.
 
+Note that if you are building on a mac laptop you may not have a GPU device. You can still use the OpenCL routines for parallelization on your CPU.
+
 ## Windows
 Install the latest [Rtools](https://cran.r-project.org/bin/windows/Rtools/) suite if you don't already have it. During the installation make sure that the 64 bit toolchain is installed. You also need to verify that you have the System Enviroment variable `Path` updated to include the path to the g++ compiler (`<Rtools installation path>\mingw_64\bin`). 
 
 If you have a Nvidia card, install the latest [Nvidia CUDA toolkit](https://developer.nvidia.com/cuda-toolkit).
 AMD users should use [AMD APP SDK](http://amd-dev.wpengine.netdna-cdn.com/app-sdk/installers/APPSDKInstaller/3.0.130.135-GA/full/AMD-APP-SDKInstaller-v3.0.130.135-GA-windows-F-x64.exe).
 
-Users can check that their installation is valid by running [clinfo](https://ci.appveyor.com/api/projects/oblomov/clinfo/artifacts/clinfo.exe?job=platform%3a+x64).
+Mac and Linux Users can check that their installation is valid by running [clinfo](https://ci.appveyor.com/api/projects/oblomov/clinfo/artifacts/clinfo.exe?job=platform%3a+x64).
 
 ## Setting up the Math Library to run on a GPU
 
 To turn on GPU computation:
 
-1. Check and record what device and platform you would like to use with [clinfo](https://github.com/Oblomov/clinfo); you will need device and platform index.
-2. Open a text file called make/local; if it does not exist, create one.
+1. Check and record what device and platform you would like to use with [clinfo](https://github.com/Oblomov/clinfo); you will the platform and device index such as the printout below
+
+```bash
+clinfo -l
+# Platform #0: Clover
+# Platform #1: Portable Computing Language
+#  `-- Device #0: pthread-AMD Ryzen Threadripper 2950X 16-Core Processor
+# Platform #2: NVIDIA CUDA
+#  +-- Device #0: TITAN Xp
+#  `-- Device #1: GeForce GTX 1080 Ti
+```
+
+2. In the top level of the math library, open a text file called make/local. if it does not exist, create one.
 3. Add these lines to the make/local file:
 
 ```bash
@@ -57,13 +70,13 @@ OPENCL_PLATFORM_ID=${CHOSEN_INDEX}
 where the user will replace ${CHOSEN_INDEX} with the index of the device and platform they would like to use. In most cases these two will be 0. If you are using Windows append the following lines at the end of the make/local file in order to link with the appropriate OpenCL library:
 
 * Nvidia
-```
+```make
 CC = g++
 LDFLAGS_OPENCL= -L"$(CUDA_PATH)\lib\x64" -lOpenCL
 ```
 
 * AMD
-```
+```make
 CC = g++
 LDFLAGS_OPENCL= -L"$(AMDAPPSDKROOT)lib\x64" -lOpenCL
 ```
@@ -77,10 +90,10 @@ Once you have done the above step, `runTests.py` should execute with the GPU ena
 ```
 
 ## Integration with CmdStan
-Currently [gp3_example](https://github.com/bstatcomp/cmdstan/tree/gp3_example) branch of CmdStan has integrated OpenCL support. As of now the follofing OpenCL accelerated functions are supported, more will be added soon:
-* `cholesky_decompose_gpu`
-* `multiply_matrix_gpu`
-* `inverse_gpu`
+Currently [gp3_example](https://github.com/bstatcomp/cmdstan/tree/gp3_example) branch of CmdStan has integrated OpenCL support. As of now the following OpenCL accelerated functions are supported, more will be added soon:
+* `cholesky_decompose`
+* `inverse`
+* `diagonal_multiply`
 
 In order to use these functions through CmdStan you need to first download the appropriate branch. You can do this by running the folllowing command (you need to have [git](https://git-scm.com/downloads) installed beforehand):
 `git clone --recurse-submodules -b gp3_example https://github.com/bstatcomp/cmdstan.git`
