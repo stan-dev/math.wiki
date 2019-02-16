@@ -82,7 +82,7 @@ This is the only modification that is necessary.
 # Sundials (02/2019)
 
 To upgrade Sundials:
-1. download the target version to `lib/sundials-<version>.tar.gz`
+1. download the target version to `lib/sundials-<version>.tar.gz` from [https://computation.llnl.gov/projects/sundials/sundials-software]
 2. navigate to `lib/`
 3. run from a terminal: `./upgrade-sundials.sh sundials-<version>.tar.gz`
 4. after this is completed, verify that this works and then `git push`
