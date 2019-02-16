@@ -79,6 +79,18 @@ This is the only modification that is necessary.
 
 `std::logic_error("Section not yet written.")`
 
-# Sundials
+# Sundials (02/2019)
 
-All instances of `*printf` need to be replaced by calls to the respective stan macros which allow disabling these output commands easily (please check how it is currently done and update this wiki).
+To upgrade Sundials:
+1. download the target version to `lib/sundials-<version>.tar.gz`
+2. navigate to `lib/`
+3. run from a terminal: `./upgrade-sundials.sh sundials-<version>.tar.gz`
+4. after this is completed, verify that this works and then `git push`
+
+Additional notes:
+The official sundials source code contains printf, sprintf and fprintf
+calls which we have to make optional when compiling the library. This
+is needed due to restrictions imposed by CRAN which disallows these
+function calls to even appear in any binary part of a R package. To
+achieve this we modify the vanilla sundials source files such adequate
+replacements are done.
