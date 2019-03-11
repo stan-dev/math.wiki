@@ -78,7 +78,7 @@ LDFLAGS_OPENCL= -L"$(CUDA_PATH)\lib\x64" -lOpenCL
 * AMD
 ```make
 CC = g++
-LDFLAGS_OPENCL= -L"$(AMDAPPSDKROOT)lib\x64" -lOpenCL
+LDFLAGS_OPENCL= -L"$(AMDAPPSDKROOT)lib\x86_64" -lOpenCL
 ```
 
 ## Running Tests with OpenCL
