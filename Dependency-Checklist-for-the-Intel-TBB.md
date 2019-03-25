@@ -30,7 +30,7 @@ Yes. Will be handled like the MPI shared libraries with rpath coding.
   * Math users? Not affected, I think.
   * Stan? Not at all.
   * Stan interface users? Nope.
-  * Stan interface maintainers? Integrate the library just like CVODES.
+  * Stan interface maintainers? Integrate the library just like CVODES. Actually, RStan would just use RcppParallel, so it is more like BH and RcppEigen except that there is a shared library that has to be linked to.
 * Can we still support all the same compilers we support now?
     * Test on Windows gcc 4.9.3 RcppParallel can build the TBB on Windows using RTools.
     * Test current default Mac XCode clang, Works, yes.
