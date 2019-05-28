@@ -16,10 +16,7 @@ We want to answer the following questions:
   * Stan?
   * Stan interface users?
   * Stan interface maintainers?
-* Can we still support all the same compilers we support now?
-    * Test on Windows gcc 4.9.3
-    * Test current default Mac XCode clang
-    * Test on current default Linux compiler
+* Can we still support all the same [compilers we support](https://github.com/stan-dev/stan/wiki/Supported-C---Compilers-and-Language-Features) now?
 * How much time does this add to compiling the first model with:
     * RStan?
     * CmdStan?
