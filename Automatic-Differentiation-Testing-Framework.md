@@ -2,6 +2,8 @@
 
 **WARNING:** *This wiki describes work in progress on branch:* `feature/0051-ad-test-framework`.
 
+The plan is to have this new framework replace two of the three existing frameworks:  the one used for vectorized function testing and the one used for the core mix tests.  The design of the new framework is more closely related to the core mix tests, only (a) generalized to vectorized tests, (b) generalized to multivariate output, and (c) usable directly with lambdas rather than requiring hand-built static functor-like classes.
+
 ###  Overview
 
 The automatic differentiation testing framework tests the value and derivatives (up to third order) of a function against results derived from the primitive implementation with finite differences.  All that needs to be provided is a working primitive implementation and the inputs to test.
@@ -37,7 +39,9 @@ and for any type `T`, also
 
 * `std::vector<T>`: array of elements of type `T`
 
-### Example: matrix inverse (unary function)
+### Examples
+
+#### Example: matrix inverse (unary function)
 
 Let's start by seeing how to test matrix inverse.  In Stan, that's a unary function `inverse` that takes a matrix input and returns a matrix output.
 
@@ -88,7 +92,7 @@ The second bit of the code defines the Matrix to test, here an invertible positi
 
 The final bit of the code simply invokes the test framework for the functor and argument(s) being tested.  The `expect_ad` function is both variadic and overloaded to deal with arbitrary Stan-relevant input and output types.  
 
-### Example 2: Binary Function (multiply matrix/scalar)
+#### Example 2: Binary Function (multiply matrix/scalar)
 
 Binary functions are handled the same way as unary functions.  The framework tests all combinations of input autodiff types, e.g., `f(double, var)`, `f(var, double)`, and `f(var, var)` for testing reverse-mode instantiations.  When there is more than one autodiff variable argument, all autodiff arguments must be of the same type.  
 
