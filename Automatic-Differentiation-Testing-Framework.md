@@ -17,8 +17,9 @@ Derivatives are tested with respect to
 
 * all possible combinations of argument instantiations with primitive and automatic differentiation variables, and
 
-* all possible vectorized instantiations for vectorized functions.
+* up to three levels of container nesting for elementwise vectorized functions.
 
+Exceptions are tested insofar as if one call throws an exception, they must all throw an exception. That is, each autodiff call must throw exceptions for the same argument values as the primitive implementation.
 
 ### Scope of tests
 
@@ -70,10 +71,9 @@ Here's what the first test looks like for `inverse`, repeating the macro wrapper
 #include <test/unit/math/test_ad.hpp>
 
 TEST(inverse, two_by_two) {
-  auto inverse_functor 
-    = [ ] (const auto& u) {
-        return stan::math::inverse(u);
-      };
+  auto inverse_functor = [ ] (const auto& u) {
+    return stan::math::inverse(u);
+  };
 
   Eigen::MatrixXd x(2, 2);
   x << 1.9, 0.3, 0.3, 1.7;
@@ -96,10 +96,9 @@ Binary functions are handled the same way as unary functions.  The framework tes
 #include <test/unit/math/test_ad.hpp>
 
 TEST(multiply_matrix_scalar, test1) {
-  auto g
-    = [ ] (const auto& u, const auto& v) {
-        return stan::math::multiply(u, v);
-      };
+  auto g = [ ] (const auto& u, const auto& v) {
+    return stan::math::multiply(u, v);
+  };
 
   Eigen::MatrixXd x(2, 3);
   x << 1, 2, 3, 4, 5, 6;
@@ -112,3 +111,25 @@ TEST(multiply_matrix_scalar, test1) {
 ```
 
 The lambda here abstracts two arguments to which it applies the `multiply` function.  There are two tests.  Here The first takes `y = -3` and the second `y = NaN`.  
+
+#### Example 3: vectorized unary scalar function
+
+Most of the unary scalar functions in Stan are vectorized in that they can be applied elementwise to any container type. 
+
+The only difference in calls is that the `expect_ad_vectorized` function is used in place of `expect_ad`.  The `log10` function is vectorized to operate elementwise, and the following code will test it.
+
+```
+#include <test/unit/math/test_ad.hpp>
+
+TEST(test_unit_math_test_ad, expect_ad_vectorized) {
+  auto g = [ ] (const auto& u) { 
+    return stan::math::log10(u); 
+  };
+
+  stan::test::expect_ad_vectorized(g, 3.2);  // finite return
+  stan::test::expect_ad_vectorized(g, 0);  // infinite return
+  stan::test::expect_ad_vectorized(g, -1.7);  // NaN return
+} 
+```
+
+
