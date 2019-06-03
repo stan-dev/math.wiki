@@ -2,7 +2,7 @@
 
 **WARNING:** *This wiki describes work in progress on branch:* `feature/0051-ad-test-framework`.
 
-The plan is to have this new framework replace two of the three existing frameworks:  the one used for vectorized function testing and the one used for the core mix tests.  The design of the new framework is more closely related to the core mix tests, only (a) generalized to vectorized tests, (b) generalized to multivariate output, and (c) usable directly with lambdas rather than requiring hand-built static functor-like classes.
+The plan is to have this new framework replace two of the three existing frameworks:  the one used for vectorized function testing and the one used for the core mix tests (it is not addressing the probability function tests).  The design of the new framework is more closely related to the core mix tests, only (a) generalized to vectorized tests, (b) generalized to multivariate output, and (c) usable directly with lambdas rather than requiring hand-built static functor-like classes.
 
 ###  Overview
 
