@@ -2,7 +2,7 @@
 
 **WARNING:** *This wiki describes work in progress on branch:* `feature/0051-ad-test-framework`.
 
-The plan is to have this new framework replace two of the three existing frameworks:  the one used for vectorized function testing and the one used for the core mix tests (it is not addressing the probability function tests).  The design of the new framework is more closely related to the core mix tests, only (a) generalized to vectorized tests, (b) generalized to multivariate output, and (c) usable directly with lambdas rather than requiring hand-built static functor-like classes.
+The framework defined on the branch will replace two of the three existing frameworks:  the one used for vectorized function testing, and the one used for the core mix tests.  It is not addressing the probability function tests.  The design of this new framework is most closely related to the core mix tests defined in `test/unit/math/mix/mat/util/autodiff_tester.hpp`, with three key improvements: (a) generalized to vectorized tests, (b) generalized to multivariate output, and (c) usable directly with lambdas rather than requiring hand-built static functor-like classes.
 
 ###  Overview
 
@@ -25,9 +25,9 @@ Exceptions are tested insofar as if one call throws an exception, they must all 
 
 ### Scope of tests
 
-The framework can test unary and binary functions with any of the following input and output types.  (If need arises, it'll be easy to extend at least to ternary and quaternary functions and outputs consisting of tuples or sparse matrices.)
+The framework can test unary and binary functions with any of the following input and output types.  It will be extended to ternary and quaternary functions after the first PR is merged.
 
-Stan-relevant basic types that can be handled by the testing framework include the C++ types
+The basic types that can be handled by the testing framework are
 
 * `int`: integer
 * `double`: double-precision floating point
@@ -35,11 +35,13 @@ Stan-relevant basic types that can be handled by the testing framework include t
 * `Eigen::Matrix<double, 1, -1>`: row vector
 * `Eigen::Matrix<double, -1, -1>`: matrix
 
-and for any type `T`, also
+For any type `T` that can be handled, the framework can also handle the corresponding standard vector type (used for arrays in Stan)
 
 * `std::vector<T>`: array of elements of type `T`
 
 ### Examples
+
+These examples are all included in the unit tests for the test framework in file `test/unit/math/test_ad_test.cpp`
 
 #### Example: matrix inverse (unary function)
 
@@ -49,7 +51,9 @@ Let's start by seeing how to test matrix inverse.  In Stan, that's a unary funct
 Matrix<T, -1, -1> inverse(const Matrix<T, -1, 1>& a);
 ```
 
-We'll need to include the test framework (which includes both the Google test framework and all of the Stan math library).  Each test is scoped within a Google test framework `TEST` macro.  Thus all of our test files will look like this:
+We'll need to include the test framework (which includes both the Google test framework and all of the Stan math library (by including `<stan/math.hpp>).  The entire library is included to ensure that all functions work under the standard include system when all higher-order autodiff is included.
+
+Each test is scoped within a Google test framework `TEST` macro.  Thus all of our test files will look like this:
 
 ```
 #include <test/unit/math/test_ad.hpp>
@@ -137,4 +141,89 @@ TEST(test_unit_math_test_ad, expect_ad_vectorized) {
 } 
 ```
 
+#### Example 4: Mismatched autodiff and double functions
 
+The following function has an autodiff implementation that differs by a negation from the primitive version, throwing off value and derivative tests.
+
+```
+#include <test/unit/math/test_ad.hpp>
+
+TEST(test_ad, mismatch) {
+  double x = 3.2;
+  auto g = [](const auto& u) { return f_mismatch(u); };
+  // include following line to show exception error behavior
+  stan::test::expect_ad(g, x);
+}
+```
+
+```
+~/cmdstan/stan/lib/stan_math$ ./runTests.py -j4 test/unit/math/test_ad_test.cpp 
+
+...
+
+[ RUN      ] test_ad.mismatch
+./test/unit/math/mix/mat/util/autodiff_tester.hpp:75: Failure
+The difference between x1 and x2 is 12.800000000000001, which exceeds tol, where
+x1 evaluates to -6.4000000000000004,
+x2 evaluates to 6.4000000000000004, and
+tol evaluates to 1.0000000000000001e-09.
+expect_near(-6.4000000000000004, 6.4000000000000004)
+test_gradient fx = fx_ad
+
+./test/unit/math/mix/mat/util/autodiff_tester.hpp:75: Failure
+The difference between x1 and x2 is 4.0000000000000764, which exceeds tol, where
+x1 evaluates to -2.0000000000000759,
+x2 evaluates to 2, and
+tol evaluates to 9.9999999999999995e-08.
+expect_near(-2.0000000000000759, 2)
+expect_near elt x1(i) = x2(i)
+test gradient grad_fd == grad_ad
+
+[  FAILED  ] test_ad.mismatch (1 ms)
+```
+
+#### Example 5: Mismatched Exceptions
+
+```
+#include <test/unit/math/test_ad.hpp>
+
+template <typename T>
+T f_misthrow(const T& x) {
+  return -2 * x;
+}
+
+double f_misthrow(const double& x) {
+  throw std::runtime_error("f_misthrow(double) called");
+  return -2 * x;
+}
+
+TEST(test_ad, misthrow) {
+  double x = 1.73;
+  auto h = [](const auto& u) { return f_misthrow(u); };
+  stan::test::expect_ad(h, x);
+}
+```
+
+Uncommenting the test above in the test file and running produces the exception diagnostic:
+
+```
+~/cmdstan/stan/lib/stan_math$ ./runTests.py -j4 test/unit/math/test_ad_test.cpp 
+
+[ RUN      ] test_ad.misthrow
+./test/unit/math/mix/mat/util/autodiff_tester.hpp:234: Failure
+Failed
+double throws, expect autodiff version to throw
+./test/unit/math/mix/mat/util/autodiff_tester.hpp:234: Failure
+Failed
+double throws, expect autodiff version to throw
+./test/unit/math/mix/mat/util/autodiff_tester.hpp:234: Failure
+Failed
+double throws, expect autodiff version to throw
+./test/unit/math/mix/mat/util/autodiff_tester.hpp:234: Failure
+Failed
+double throws, expect autodiff version to throw
+./test/unit/math/mix/mat/util/autodiff_tester.hpp:234: Failure
+Failed
+double throws, expect autodiff version to throw
+[  FAILED  ] test_ad.misthrow (0 ms)
+```
