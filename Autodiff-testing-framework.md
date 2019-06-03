@@ -1,3 +1,5 @@
+**WARNING**: This framework is scheduled to be replaced by [a new framework](https://github.com/stan-dev/math/wiki/Automatic-Differentiation-Testing-Framework).
+
 # Autodiff Testing Framework
 
 Stan's autodiff testing framework currently tests scalar functions at all orders of autodiff.  The longer term plan is to extend it to matrix functions and then distributions.  There is an independent vectorization testing framework that is used for all of the scalar functions that are automatically vectorized.  That framework and this framework should be unified.
@@ -49,4 +51,3 @@ Each of these orders is *tested against the* `double` *behavior*:
 * derivatives match to a few decimal places for finite differences of the `double` version and autodiff
 
 *Warning:* The **`double` instantiation is not tested** by the framework.  The `double` behavior must either be tested independently in the `test/unit/prim/scal` directory if it is not a function built into the language (like `operator*`) or standard library (like `exp()`). 
-
