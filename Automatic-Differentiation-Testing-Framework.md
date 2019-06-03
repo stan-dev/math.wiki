@@ -80,7 +80,8 @@ TEST(inverse, two_by_two) {
   };
 
   Eigen::MatrixXd x(2, 2);
-  x << 1.9, 0.3, 0.3, 1.7;
+  x << 1.9, 0.3,
+       0.3, 1.7;
 
   stan::test::expect_ad(inverse_functor, x);
 }
