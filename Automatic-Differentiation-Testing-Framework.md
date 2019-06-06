@@ -1,9 +1,3 @@
-## WORK IN PROGRESS
-
-**WARNING:** *This wiki describes work in progress on branch:* `feature/0051-ad-test-framework`.
-
-The framework defined on the branch will replace two of the three existing frameworks:  the one used for vectorized function testing, and the one used for the core mix tests.  It is not addressing the probability function tests.  The design of this new framework is most closely related to the core mix tests defined in `test/unit/math/mix/mat/util/autodiff_tester.hpp`, with three key improvements: (a) generalized to vectorized tests, (b) generalized to multivariate output, and (c) usable directly with lambdas rather than requiring hand-built static functor-like classes.
-
 ###  Overview
 
 The automatic differentiation testing framework tests the value and derivatives (up to third order) of a function against results derived from the primitive implementation with finite differences.  All that needs to be provided is a working primitive implementation and the inputs to test.
