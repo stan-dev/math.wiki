@@ -15,7 +15,7 @@ Derivatives are tested with respect to
 
 * up to three levels of container nesting for elementwise vectorized functions.
 
-Exceptions are tested insofar as if one call throws an exception, they must all throw an exception. That is, each autodiff call must throw exceptions for the same argument values as the primitive implementation.
+Exceptions are tested insofar as if one call throws an exception, they must all throw an exception. That is, each autodiff call must throw exceptions for exactly the same argument values as the primitive implementation.
 
 ### Scope of tests
 
@@ -32,6 +32,32 @@ The basic types that can be handled by the testing framework are
 For any type `T` that can be handled, the framework can also handle the corresponding standard vector type (used for arrays in Stan)
 
 * `std::vector<T>`: array of elements of type `T`
+
+### Relative error comparisons
+
+The tests are instrumented to test relative error between the values and derivatives produced by the function being tested and those produced by finite differences.  For non-zero inputs, the relative error is defined to be the error divided by the average absolute values of the arguments:
+
+```
+error(u, v) = u - v
+relative_error(u, v) = error(u, v) / (0.5 * (abs(u) + abs(v)))
+```
+
+For each test, there is an error tolerance and each relative error is tested to make sure it does not exceed the tolerance.  The tolerances are
+
+| test         | argument type        | order | tolerance |
+|-------------:|:--------------------:|:-----:|:---------:|
+| value        | `double`             | 0     | 1e-8      |
+| gradient     | `rev`                | 1     | 1e-4      |
+| gradient     | `fvar<double>`       | 1     | 1e-4      |
+| hessian      | `fvar<rev>`          | 2     | 1e-3      |
+| hessian      | `fvar<fvar<double>>` | 2     | 1e-3      |
+| grad hessian | `fvar<fvar<rev>>`    | 3     | 1e-2      |
+
+The tolerances are set relatively high because of the inaccuracy of simple finite difference calculations as used by these tests.
+
+If both arguments are zero, the tests pass.  If one of the arguments is zero, an absolute error test is used with the same tolerance.  For example, if the gradient calculated by automatic differentiation is zero, then the gradient calculated by finite differences must be within 1e-4 for the test to pass.
+
+Although these tests are stated assuming univariate output functions, multivariate functions are simply tested in as unary functions by projecting to each output dimension.
 
 ### Examples
 
