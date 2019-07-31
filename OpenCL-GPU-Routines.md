@@ -40,7 +40,8 @@ Install the latest [Rtools](https://cran.r-project.org/bin/windows/Rtools/) suit
 If you have a Nvidia card, install the latest [Nvidia CUDA toolkit](https://developer.nvidia.com/cuda-toolkit).
 AMD users should use [AMD APP SDK](http://amd-dev.wpengine.netdna-cdn.com/app-sdk/installers/APPSDKInstaller/3.0.130.135-GA/full/AMD-APP-SDKInstaller-v3.0.130.135-GA-windows-F-x64.exe).
 
-Mac and Linux Users can check that their installation is valid by running [clinfo](https://ci.appveyor.com/api/projects/oblomov/clinfo/artifacts/clinfo.exe?job=platform%3a+x64).
+Users can check that their installation is valid by downloading and running clinfo.  
+- [download clinfo.exe](https://ci.appveyor.com/api/projects/oblomov/clinfo/artifacts/clinfo.exe?job=platform%3a+x64)
 
 ## Setting up the Math Library to run on a GPU
 
