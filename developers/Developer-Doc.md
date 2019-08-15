@@ -365,6 +365,12 @@ We follow these rules in order:
 2. Use the standard library's behavior. That means that we should be using the standard library functions for math if it exists.
 3. Use Boost's math functions. If the error messages aren't nice, find some way to provide nice error messages.
 
+## Why do we have `BOOST_DISABLE_ASSERTS` included in the C++ build?
+
+Without including this, Boost will assert if certain inputs do not meet the preconditions of the function. Assertions are difficult to trap and recover from and we want to continue to have control over this behavior.
+
+See [Discourse: Boost defines](https://discourse.mc-stan.org/t/boost-defines/10087) for more details.
+
 
 --------
 ### Future topics to cover
