@@ -1,25 +1,25 @@
 ###  Overview
 
-The automatic differentiation testing framework tests the value and derivatives (up to third order) of a function against results derived from the primitive implementation with finite differences.  All that needs to be provided is a working primitive implementation and the inputs to test.
+The automatic differentiation testing framework tests the value and derivatives (up to third order) of a function against results derived from the primitive implementation with finite differences.  Multivariate functions are tested as unary functions by projecting to each output dimension.  All that needs to be provided is a working primitive implementation and the inputs to test.
 
-Derivatives are tested with respect to 
+Derivatives are tested
 
-* all automatic differentiation variables up to third order: 
-    - first order: `var` (gradient), `fvar<double>` (directional derivative)
-    - second order: `fvar<var>` (Hessian), `fvar<fvar<double>>` (Hessian-vector product)
-    - third order: `fvar<fvar<var>>` (gradient of Hessian)
+* with user supplied arguments plus all combinations of automatic differentiation variables up to third order: 
+    - first order: `var` (gradient), `fvar<double>` tested using `gradient()` functionals
+    - second order: `fvar<var>`, `fvar<fvar<double>>` tested using `hessian()` functionals
+    - third order: `fvar<fvar<var>>` tested using `grad_hessian()` functional
 
-* all possible output values for functions with multivariate outputs,
+* for all possible output values for functions with multivariate outputs,
 
-* all possible combinations of argument instantiations with primitive and automatic differentiation variables, and
+* for all possible combinations of argument instantiations with primitive (`int` or `double`) and automatic differentiation variables, and
 
 * up to three levels of container nesting for elementwise vectorized functions.
 
-Exceptions are tested insofar as if one call throws an exception, they must all throw an exception. That is, each autodiff call must throw exceptions for exactly the same argument values as the primitive implementation.
+Exceptions are tested insofar as if one version of the primitive or autodiff versions of the function throws an exception they must all throw an exception  That is, each autodiff call must throw exceptions for exactly the same argument values as the primitive implementation.
 
 ### Scope of tests
 
-The framework can test unary and binary functions with any of the following input and output types.  It will be extended to ternary and quaternary functions after the first PR is merged.
+The framework can test unary and binary functions with any of the following input and output types.  
 
 The basic types that can be handled by the testing framework are
 
@@ -42,22 +42,28 @@ error(u, v) = u - v
 relative_error(u, v) = error(u, v) / (0.5 * (abs(u) + abs(v)))
 ```
 
-For each test, there is an error tolerance and each relative error is tested to make sure it does not exceed the tolerance.  The tolerances are
+If one of the inputs is zero, error is used rather than relative error (because relative error devolves if one or both inputs are zero)
 
-| test         | argument type        | order | tolerance |
-|-------------:|:--------------------:|:-----:|:---------:|
-| value        | `double`             | 0     | 1e-8      |
-| gradient     | `rev`                | 1     | 1e-4      |
-| gradient     | `fvar<double>`       | 1     | 1e-4      |
-| hessian      | `fvar<rev>`          | 2     | 1e-3      |
-| hessian      | `fvar<fvar<double>>` | 2     | 1e-3      |
-| grad hessian | `fvar<fvar<rev>>`    | 3     | 1e-2      |
+### Tests and tolerances
 
-The tolerances are set relatively high because of the inaccuracy of simple finite difference calculations as used by these tests.
+The following table lists the complete set of tests, with their default tolerances, the type of automatic differentiation variable used, the name of the functional used to perform the test, and the order of the test.  The first column lists the names of the member variables in the simple struct `stan::test::ad_tolerances`.  Every test accepts an `ad_tolerances` object as a first argument, so the defaults may be overridden for particular tests.   The default tolerances are set relatively high because of the inaccuracy of simple finite difference calculations as used by these tests.  
 
-If both arguments are zero, the tests pass.  If one of the arguments is zero, an absolute error test is used with the same tolerance.  For example, if the gradient calculated by automatic differentiation is zero, then the gradient calculated by finite differences must be within 1e-4 for the test to pass.
+| function                     | tolerance |  autodiff type       | functional     | (order) test            |
+|-----------------------------:|:---------:|:--------------------:|:--------------:|:------------------------|
+| `gradient_val_`              | 1e-8      | `var`                | `gradient`     | (0) value               |
+| `gradient_grad_`             | 1e-4      | `var`                | `gradient`     | (1) gradient            |
+| `gradient_fvar_val_`         | 1e-8      | `fvar<double>`       | `gradient`     | (0) value               |
+| `gradient_fvar_grad_`        | 1e-4      | `fvar<double>`       | `gradient`     | (1) gradient            |
+| `hessian_val_`               | 1e-8      | `fvar<var>`          | `hessian`      | (0) value               |
+| `hessian_grad_`              | 1e-4      | `fvar<var>`          | `hessian`      | (1) gradient            |
+| `hessian_hessian_`           | 1e-3      | `fvar<var>`          | `hessian`      | (2) Hessian             |
+| `hessian_fvar_val_`          | 1e-8      | `fvar<fvar<double>>` | `hessian`      | (0) value               |
+| `hessian_fvar_grad_`         | 1e-4      | `fvar<fvar<double>>` | `hessian`      | (1) gradient            |
+| `hessian_fvar_hessian_`      | 1e-3      | `fvar<fvar<double>>` | `hessian`      | (2) Hessian             |
+| `grad_hessian_val_`          | 1e-8      | `fvar<fvar<var>>`    | `grad_hessian` | (0) value               |
+| `grad_hessian_hessian_`      | 1e-3      | `fvar<fvar<var>>`    | `grad_hessian` | (2) Hessian             |
+| `grad_hessian_grad_hessian_` | 1e-2      | `fvar<fvar<var>>`    | `grad_hessian` | (3) gradient of Hessian |
 
-Although these tests are stated assuming univariate output functions, multivariate functions are simply tested in as unary functions by projecting to each output dimension.
 
 ### Examples
 
@@ -99,7 +105,7 @@ Here's what the first test looks like for `inverse`, repeating the macro wrapper
 #include <test/unit/math/test_ad.hpp>
 
 TEST(inverse, two_by_two) {
-  auto inverse_functor = [ ] (const auto& u) {
+  auto inverse_functor = [](const auto& u) {
     return stan::math::inverse(u);
   };
 
@@ -111,11 +117,21 @@ TEST(inverse, two_by_two) {
 }
 ```
 
-That's it.  The `inverse_functor` is defined using a lambda (with no closure --- the `[ ]` bit) taking a `const auto&` argument and returning the result of applying `stan::math::inverse`.  Generic lambdas are a C++14 feature (in `-std=c++1y` for the compiler).  They're convenient here because they define a polymorphic functor defined for any argument for which the body is defined, which here means any argument `u` for which `stan::math::inverse(u)` is defined.  
+That's it.  The `inverse_functor` is defined using a lambda (with no closure --- the `[ ]` bit) taking a `const auto&` argument and returning the result of applying `stan::math::inverse`.  Generic lambdas are a C++14 feature (in `-std=c++1y` for the compiler).  They're convenient here because they define a polymorphic functor defined for any argument for which the body is defined, which here means any argument `u` for which `stan::math::inverse(u)` is defined.  Bare functions aren't enough for the testing framework functions like `expect_ad` to perform type inference as they do not have a single type.  The functor defined by the lambda closure has a single type.
 
 The second bit of the code defines the Matrix to test, here an invertible positive-definite matrix with first row `[1.9  0.3]` and second row `[0.3  1.9]`.  
 
 The final bit of the code simply invokes the test framework for the functor and argument(s) being tested.  The `expect_ad` function is both variadic and overloaded to deal with arbitrary Stan-relevant input and output types.  
+
+#### Example 1a: Adding tolerances
+
+If we wanted to lower the tolerance for the gradient test using reverse-mode autodiff, we could use
+
+```
+ad_tolerances tols;  // constructed with default tolerances
+tols.gradient_grad_ = 1e-3; 
+expect_ad(tols, inverse_functor, x);
+```
 
 #### Example 2: Binary Function (multiply matrix/scalar)
 
