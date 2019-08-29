@@ -7,7 +7,7 @@ If your function is templated separately on all of its arguments and bottoms out
 
 
 ```
-#include <stan/math/rev.hpp>
+#include <stan/math/rev/core.hpp>
 
 namespace stan {
   namespace math {
@@ -40,7 +40,7 @@ We can implement foo for Stan as follows, making sure to put it in the `stan::ma
 
 ```
 #include "my_foo.hpp"
-#include <stan/math/rev.hpp>
+#include <stan/math/rev/core.hpp>
 
 namespace stan {
   namespace math {
@@ -78,7 +78,7 @@ This can be coded as follows
 
 ```
 #include "my_foo.hpp"
-#include <stan/math/rev.hpp>
+#include <stan/math/rev/core.hpp>
 
 namespace stan {
   namespace math {
@@ -130,7 +130,7 @@ Of course, it's often more efficient to compute these at the same time---if you 
 
 ```
 #include "my_foo.hpp"
-#include <stan/math/rev.hpp>
+#include <stan/math/rev/core.hpp>
 
 namespace stan {
   namespace math {
@@ -139,7 +139,7 @@ namespace stan {
     }
 
     vector<var> foo(const vector<var>& x) {
-      vector<double> a = value_of(a);
+      vector<double> a = value_of(x);
       double fa = bar::foo(a);
       vector<double> grad_fa = bar::grad_foo(a);  
       return precomputed_gradients(fa, x, grad_fa);
