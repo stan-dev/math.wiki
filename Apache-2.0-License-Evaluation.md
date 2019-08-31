@@ -12,42 +12,42 @@ These are the answers from NumFOCUS in Q&A format (names have been taken out of 
 
 A few responses to the questions below and what I have observed on the associated issue tracker. As I said, it should be fine to use the Apache dependency and as a practical matter it won't change much.  I'll do this in Q&A format.
 
-Q: **What is the main difference between the Apache (v2) license and the BSD license?**  
-A: Both the Apache and BSD licenses are "permissive" licenses - you can do almost anything you want with the code, including use it in proprietary applications. The primary substantive differences are that the Apache license includes both a clause that terminates any patent grants if there is litigation against a competitor, and that it explicitly disclaims any trademark license. These terms are unlikely to cause you any issues.
+1. Q: **What is the main difference between the Apache (v2) license and the BSD license?**  
+  A: Both the Apache and BSD licenses are "permissive" licenses - you can do almost anything you want with the code, including use it in proprietary applications. The primary substantive differences are that the Apache license includes both a clause that terminates any patent grants if there is litigation against a competitor, and that it explicitly disclaims any trademark license. These terms are unlikely to cause you any issues.
 
-Q: **If we use an Apache-licensed dependency, does that mean our code has to be Apache-licensed?**. 
-A: No. The Apache license is a permissive license, and you can combine it with other code that has other licenses. That means that you can distribute code that is BSD-licensed that bundles with it Apache-licensed code. You just have to make sure that your documentation and notices that you provide a) note the Apache-licensed dependency, and b) also provide a copy of the Apache license.
+2.  Q: **If we use an Apache-licensed dependency, does that mean our code has to be Apache-licensed?**.  
+   A: No. The Apache license is a permissive license, and you can combine it with other code that has other licenses. That means that you can distribute code that is BSD-licensed that bundles with it Apache-licensed code. You just have to make sure that your documentation and notices that you provide a) note the Apache-licensed dependency, and b) also provide a copy of the Apache license.
 
-Q: **Why do we need to provide a copy of the Apache License? Our code is under BSD.** 
-A: Yes, *your* code is under BSD. However, you don't have the rights to change the license on the dependency, and you will still need to comply with the Apache License. Thankfully, that is easy to do. Just provide attribution and a copy of the license with the code.
+3. Q: **Why do we need to provide a copy of the Apache License? Our code is under BSD.**  
+   A: Yes, *your* code is under BSD. However, you don't have the rights to change the license on the dependency, and you will still need to comply with the Apache License. Thankfully, that is easy to do. Just provide attribution and a copy of the license with the code.
 
-Q: **We may not bundle the code - it is only a dependency.** 
-A: Even better! Then just note the dependency, and that it is Apache licensed, in your docs. That's all you need to do (and even that is probably even more than the actual minimum).
+4. Q: **We may not bundle the code - it is only a dependency.**  
+   A: Even better! Then just note the dependency, and that it is Apache licensed, in your docs. That's all you need to do (and even that is probably even more than the actual minimum).
 
-Q: **What about the GPL?**  
-A: This is the "wrinkle" I mentioned. If somebody wants to take your code (under BSD), and the Apache dependency, *and* GPLv2-licensed code, and bundle them all together, then that person will not be able to distribute that particular mix of code together. Apache v2 and GPL v2 are incompatible, so you can't bundle those two in the same application due to the conflicting requirements. However, that restriction is for GPLv2 only; the GPLv3 is compatible with Apache.
+5. Q: **What about the GPL?**   
+   A: This is the "wrinkle" I mentioned. If somebody wants to take your code (under BSD), and the Apache dependency, *and* GPLv2-licensed code, and bundle them all together, then that person will not be able to distribute that particular mix of code together. Apache v2 and GPL v2 are incompatible, so you can't bundle those two in the same application due to the conflicting requirements. However, that restriction is for GPLv2 only; the GPLv3 is compatible with Apache.
 
-Q: **But we don't want to put anything under the GPL, we just want to stay GPL compatible.** 
-A: You won't have to put anything under the GPL, and you will be GPLv3 compatible. Just not GPLv2. *This is the primary side-effect of including the Apache v2 dependency - and it will only apply to a theoretical user of your code that also wants to use GPLv2-licensed code to create an application. This means that your code will have a slightly smaller theoretical scope of use, but it isn't really your problem.*
+6. Q: **But we don't want to put anything under the GPL, we just want to stay GPL compatible.**  
+   A: You won't have to put anything under the GPL, and you will be GPLv3 compatible. Just not GPLv2. *This is the primary side-effect of including the Apache v2 dependency - and it will only apply to a theoretical user of your code that also wants to use GPLv2-licensed code to create an application. This means that your code will have a slightly smaller theoretical scope of use, but it isn't really your problem.*
 
-Q: **We have trademarks on the Stan name and logo.  Will that be an issue? We absolutely do not want to disclaim these trademarks or be prevented from enforcing them.**  
-A: There will be no effect on the Stan name and logo. (The Apache license is actually slightly more protective of your marks than the BSD license that you currently use.)
+7. Q: **We have trademarks on the Stan name and logo.  Will that be an issue? We absolutely do not want to disclaim these trademarks or be prevented from enforcing them.**   
+   A: There will be no effect on the Stan name and logo. (The Apache license is actually slightly more protective of your marks than the BSD license that you currently use.)
 
-Q: **What about ggplot2, the main graphics package in R, which is licensed under the GPLv2? Will this cause an issue with our R packages that include Stan code and ggplot2 code, like RStan and all its derivatives like rstanarm and brms?**  
-A: This depends on the structure of your packages. Specifically, a person cannot distribute a single work that includes both Apache2 and GPL2 code.
+8. Q: **What about ggplot2, the main graphics package in R, which is licensed under the GPLv2? Will this cause an issue with our R packages that include Stan code and ggplot2 code, like RStan and all its derivatives like rstanarm and brms?**  
+  A: This depends on the structure of your packages. Specifically, a person cannot distribute a single work that includes both Apache2 and GPL2 code.
 
 There is a lot in that - specifically note the "single work" restriction.
 
-Q: **Can you create a set of packages that work together, and one of them is Apache licensed and one is GPLv2 licensed?**  
-A: Yes.
+9. Q: **Can you create a set of packages that work together, and one of them is Apache licensed and one is GPLv2 licensed?**  
+   A: Yes.
 
-Q: **Can users bring code from the two together for their personal use?**  
-A: Yes. You just can't link together the Apache-licensed and GPLv2-licensed libraries into a unitary binary and distribute that unitary binary.
+10. Q: **Can users bring code from the two together for their personal use?**  
+    A: Yes. You just can't link together the Apache-licensed and GPLv2-licensed libraries into a unitary binary and distribute that unitary binary.
 
 I am not sure how significant this restriction is for your particular use case.
 
-Q: **Will there be any problem with RStan? It is licensed under the GPL (>= 3). It links against Stan's C++ code, which is where the Apache module would be.  Will that be a problem?**.  
-A: *No, there is no incompatibility with GPL >=3. You can continue to do this.*
+11. Q: **Will there be any problem with RStan? It is licensed under the GPL (>= 3). It links against Stan's C++ code, which is where the Apache module would be.  Will that be a problem?**.  
+    A: *No, there is no incompatibility with GPL >=3. You can continue to do this.*
 
 # Open Considerations
 
