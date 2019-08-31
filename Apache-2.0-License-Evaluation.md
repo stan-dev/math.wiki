@@ -63,6 +63,7 @@ It is unclear what terms like "link" and "unitary" and "binary" mean in this con
 
 * Can we distribute a script that downloads Apache2 licensed code and downloads
   GPLv2 code from the same site, then scripts their static linking into an executable?
+  [Ben does not see the relevance of this question because we have no GPLv2 only code.]
 
 The last pattern is how CRAN seems to get around the incompatibilty of Apache2 and GPL.
 The FSF lawyers gave them the go-ahead on that strategy.
