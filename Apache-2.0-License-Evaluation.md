@@ -49,7 +49,52 @@ I am not sure how significant this restriction is for your particular use case.
 11. Q: **Will there be any problem with RStan? It is licensed under the GPL (>= 3). It links against Stan's C++ code, which is where the Apache module would be.  Will that be a problem?**.  
     A: *No, there is no incompatibility with GPL >=3. You can continue to do this.*
 
-# Open Considerations
+
+**Additional answers added 7th September 2019**
+
+12. Q: **It would help to know what terms like "link" and "unitary" and "binary" 
+mean in this context. Does linking include the technical C++ notions of static and dynamic linking or is it another usage?**  
+    A: It means at least the C/C++ notions of static and dynamic linking. It may also mean more – that is the “unitary” part.  
+    A quick digression: When I am talking about a “unitary” binary, I am not using a specific legal term of art. What I am trying to convey is the key question is whether various components should be considered “the same work” for copyright purposes. So you ask - what is the bright line rule?  
+    There isn’t one.   
+    Most people agree that a process boundary is probably sufficient to separate two works in a copyright sense - although some could make an argument that particularly tight coupling between two binaries was sufficient to make them “one work” even if they were technically in different processes.  
+    Another thing to look at – and in my opinion, probably the most important – is how the works are referred to. If you had a program with a bunch of subsidiary libraries, but you referred to them all as “the program” and only ran “the program,” then it makes it much more likely that a judge would find them to be one work.  
+    If, on the other hand, you referred to “the first program” and separately to “the other program,” and you ran them separately, or downloaded them separately, and they could be run independently, then they would be more likely to be different works with different copyrights (and thus different licenses).
+ 
+13. Q: **How does this apply to the GPL?**.  
+    A: The GPL applies to anything that is part of the “same program” as a GPL’d work, or part of the “same program” as something that is based off of a GPL’d work (technically, a “derivative work”). Thus, when I was talking about a “unitary” program, I was trying to holistically convey a sense that you can’t bind Apache v2-licensed and GPLv2-licensed parts into the “same program” and then distribute that combined program. A looser coupling, across various binaries and libraries, brought together by a user – that is most likely OK. But until some of these questions are litigated, it is really about how you reason about the connections, how you describe them, and – crucially – your risk tolerance.   
+     Thus, when looking at TBB and Stan, you need to evaluate how closely tied TBB would be to ggplot2 and other GPLv2 elements. If they are loosely and transitively coupled, that is good reason to think that they are separate works and the GPLv2-ness of ggplot2 doesn’t “leak” across the various abstractions to TBB.
+ 
+14. Q: **That is all confusing. What’s the TL;DR version of whether the GPL applies when you combine two works?**.  
+   A: The copyright relationship between two linked works is fact-specific, but you should look at:  
+     - How closely tied are the two programs together?  Programs that are closely tied together are more likely to be considered derivative works. Introducing substantial new functionality into an existing copyrighted work is more likely to be considered a derivative work.
+     - Are the programs advertised as being a single work?  Programs that are described as being a single work are more likely to be considered single works, regardless of whether they are organized into one solitary binary, or have different separate parts.
+     - Are the programs downloaded together or made exclusively to work together?  If the GPL-licensed and non-GPL-licensed programs come from different people or in different packages, it seems unlikely that dynamically bringing the two programs together would implicate the GPL.
+
+15. Q: **Is a Docker container with binary Apache2 and GPLv2 components included considered a unitary binary and is it considered linked?   How about an AWS container?**.  
+    A: I’ll take “Hard questions with no clear answers” for $100, Alex.  
+    The short answer is that it is *probably* doable, but it depends on your risk tolerance and how you discuss the container.  
+    The key question is whether the software in a Docker container is best considered to be a collection of independent works that happen to be bundled together - like a zip file – or whether a Docker container is a statically or dynamically linked “binary.”  
+    Interpreting a Docker container as a collection suggests that all elements in the Docker image are independent in a copyright sense, and so the different elements do not implicate cross-component GPL licensing concerns. Alternatively, if a Docker container is a linked work, then the co-location of the different code into the single image indicates that the final Dockerized application is a single work, and a  “static linking”-style analysis should apply.  
+    As techies, we tend to favor the “collection of independent works” interpretation most of the time, because we see what is inside. But even we fall for “binary”-type language when discussing containers. For example, according to Docker, Inc., a container is:
+     ...A standard unit of software that packages up code and all its dependencies so the application runs quickly and reliably from one computing environment to another. A Docker container image is a lightweight, standalone, executable package of software that includes everything needed to run an application: code, runtime, system tools, system libraries and settings.  
+    Similarly, Amazon Web Services docs say:  
+   Containers provide a standard way to package your application's code, configurations, and dependencies into a single object. Containers share an operating system installed on the server and run as resource-isolated processes, ensuring quick, reliable, and consistent deployments, regardless of environment. The AWS Cloud offers infrastructure resources optimized for running containers, as well as a set of orchestration services that make it easy for you to build and run containerized applications in production.    
+    On the other hand, creating a docker file that “bundles together the applications and libraries you need to run STAN” sounds like a collection of independent works.   
+   As for Amazon containers – I presume you mean AMIs – that is more easily analogized to a disk image, making it more collection-like than some Docker use cases.
+ 
+15. Q: **Can we distribute a script that downloads Apache2 licensed code and downloads GPLv2 code from the same site, then scripts their static linking into an executable?**
+    A: Technically yes; it is the “user” that is doing the linking, and a combined “unitary” binary is never distributed. The GPL does not apply to binaries that are not distributed as a single program. Further, the GPL places no restrictions on the end user’s ability to combine the GPL-licensed and non-GPL-licensed programs into a single binary at runtime.  
+    Full disclosure, though - there are a number of people who consider this workaround questionable.
+ 
+16. Q: **So what should we do?**.  
+    A:
+    1. Evaluate your usage. From the back-and-forth, it seems most likely that your proposed usage is more like a “collection” of things that work together, not a single monolithic binary. This is true particularly for ggplot2 and TBB, which are both clearly independent right now.  
+    2. For any places where you would need to create a binary, distribute a script that has the *user* create the binary, consistent with other examples on CRAN.  
+    3. Publish your usage, highlighting the separateness if possible: “We may bundle a set of applications and libraries into a single image or file for user convenience when downloading and installing the various packages. However, the different parts of the package are separate and can be extracted and used independently. There are also directions (at [LINK]) showing how to use system-provided libraries to provide the same functionality.
+
+
+# Open Considerations - Answered with points added 7th of September 2019
 
 The questions here have been raised by stan developers and are not yet directly answered from NumFOCUS (some of these are refinements of above points). 
 
