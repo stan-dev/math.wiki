@@ -1,8 +1,4 @@
-Currently, the Intel Threading Building Blocks (Intel TBB) is evaluated for its inclusion into Stan-math. For this purpose the project asked for advise from NumFOCUS lawyers on potential implications for Stan-math and their down-stream dependencies wrt to licensing questions.
-
-The Stan-math library is licensed under the BSD-3. All developers of the Stan-math library own the copyright to their code and contribute it under the BSD-3. Thus it is easiest if the Intel TBB (Apache 2.0) can be distributed and used with with Stan-math (BSD-3) library.
-
-To this point we have very extensive and helpful legal advise. Yet there have been some open questions which haven't been answered directly yet from NumFOCUS, but this overview document may help to address these potentially.
+We were evaluating whether to use Intel's TBB with our Math library, which is Apache 2.0 licensed, and ended up getting connected with a NumFOCUS lawyer who specializes in these things and asking a lot of questions about Apache 2.0 mixing with Stan's BSD specifically. Here is a complete dump of the Q&A.
 
 # Questions and Answers from NumFOCUS
 
@@ -94,25 +90,6 @@ mean in this context. Does linking include the technical C++ notions of static a
     3. Publish your usage, highlighting the separateness if possible: “We may bundle a set of applications and libraries into a single image or file for user convenience when downloading and installing the various packages. However, the different parts of the package are separate and can be extracted and used independently. There are also directions (at [LINK]) showing how to use system-provided libraries to provide the same functionality.
 
 
-# Open Considerations - Answered with points added 7th of September 2019
-
-The questions here have been raised by stan developers and are not yet directly answered from NumFOCUS (some of these are refinements of above points). 
-
-It is unclear what terms like "link" and "unitary" and "binary" mean in this context.  
-
-* Does linking include the technical C++ notions of static and dynamic
-  linking or is it another usage?  
-
-* Is a Docker container with binary Apache2 and GPLv2 components included considered
-  a unitary binary and is it considered linked?   How about an AWS container?
-
-* Can we distribute a script that downloads Apache2 licensed code and downloads
-  GPLv2 code from the same site, then scripts their static linking into an executable?
-  [Ben does not see the relevance of this question because we have no GPLv2 only code.]
-
-The last pattern is how CRAN seems to get around the incompatibilty of Apache2 and GPL.
-The FSF lawyers gave them the go-ahead on that strategy.
-
 # Background & Starting Questions
 
 - Math 
@@ -147,14 +124,3 @@ The FSF lawyers gave them the go-ahead on that strategy.
      * RcppEigen (>= 0.3.3.3.0), GPL-2, GPL-3 https://cran.r-project.org/web/packages/RcppEigen/
      * BH (>= 1.69.0), BSL-1.0 https://cran.r-project.org/web/packages/BH/index.html
      * StanHeaders (> 2.18.1), BSD 3-clause https://cran.r-project.org/web/packages/StanHeaders/
-
-
-Starting Questions:
-1. Have we licensed Math correctly as BSD 3-clause? If it is not correct, what is the most permissive license we can use given the current external dependencies?
-   1. Since we've modified Boost, did we do the right thing?
-   2. Since we've modified Eigen, did we do the right thing?
-2. One of our immediate goals is to include Intel TBB which is licensed under the Apache 2.0 license https://www.threadingbuildingblocks.org/faq/10. If we were to add the Intel TBB as an external dependency to Math, can we continue to license Math as BSD 3-clause? If not, what is the most permissive license we can use?
-3. If we had to modify the Intel TBB source code, does that change any of the above?
-4. If we added a link dependency to an LGPL library, can we continue to license Math as BSD 3-clause? If not, is there a workaround? e.g. distribute without the LGPL code / binaries and allow users to download and use on their own?
-5. If we change Math to be less permissive than BSD 3-clause, does Stan and CmdStan have to change to match?
-Under what conditions would RStan need to change licenses from GPLv3?
