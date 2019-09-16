@@ -1,3 +1,5 @@
+**Update** On September 15th, with no objections, we became able to include Apache 2.0 licensed dependencies. Of course, any possible dependencies will need to be [evaluated](https://github.com/stan-dev/math/wiki/Checklist-for-adding-a-dependency-to-the-Math-library).
+
 We were evaluating whether to use Intel's TBB with our Math library, which is Apache 2.0 licensed, and ended up getting connected with a NumFOCUS lawyer who specializes in these things and asking a lot of questions about Apache 2.0 mixing with Stan's BSD specifically. Here is a complete dump of the Q&A.
 
 # Questions and Answers from NumFOCUS
