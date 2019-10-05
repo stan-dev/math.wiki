@@ -2,9 +2,21 @@ By default the `stan-math` library is not thread safe which is due to the requir
 ```
 CXXFLAGS += -DSTAN_THREADS
 ```
-Once this is set `stan-math` will use the C++11 `thread_local` facility such that the autodiff stack is maintained per thread and not anymore globally. This allows the use of autodiff in a threaded application as this enables the calculation of the derivatives of a function inside a thread (the function itself may not use threads). Only if the function to be evaluated is composed of independent tasks it maybe possible to evaluate derivatives of a function in a threaded approach. An example of a threaded gradient evaluation is the forthcoming `map_rect` function in `stan-math`.
+Once this is set `stan-math` will use the C++11 `thread_local` facility such that the autodiff stack is maintained per thread and not anymore globally. This allows the use of autodiff in a threaded application as this enables the calculation of the derivatives of a function inside a thread (the function itself may not use threads). Only if the function to be evaluated is composed of independent tasks it maybe possible to evaluate derivatives of a function in a threaded approach. An example of a threaded gradient evaluation is the `map_rect` function in `stan-math`.
 
-In addition to making `stan-math` thread safe this also turns on parallel execution support of the `map_rect` function. Currently, the maximal number of threads being used by the function is controlled by the environment variable `STAN_NUM_THREADS` at runtime. Setting this variable to a positive integer number defines the maximal number of threads being used. In case the variable is set to the special value of `-1` requests that as many threads as physical cores are being used. If the variable is not set a single thread is used. In version 2.18 any illegal value (not an integer, zero, other negative) will turn off the use of multiple threads. In future versions illegal values will cause an exception to be thrown.
+In addition to making `stan-math` thread safe this also turns on parallel execution support of the `map_rect` function. Currently, the maximal number of threads being used by the function is controlled by the environment variable `STAN_NUM_THREADS` at runtime. Setting this variable to a positive integer number defines the maximal number of threads being used. In case the variable is set to the special value of `-1` this requests that as many threads as physical cores are being used. If the variable is not set a single thread is used. Any illegal value (not an integer, zero, other negative) will cause an exception to be thrown.
+
+# Intel Threading Building Blocks
+
+The Intel TBB library is used in stan-math since version 2.21.0. The Intel TBB library uses a threadpool internally and distributes work through a task-based approach. The tasks are dispatched to the threadpool via a the Intel TBB work-stealing scheduler. For example, whenever threading is enabled via `STAN_THREADS` the `map_rect` function in stan-math will use the `tbb::parallel_for` of the TBB. This will execute the work chunks given to `map_rect` with scheduling and thus load-balance CPU core utilization.
+
+For threaded programs memory allocation can become a performance bottleneck on some platforms. The Intel TBB provides with `tbbmalloc` as a replacement for the standard system calls for memory allocation. The `tbbmalloc` library can improve performance. By default stan-math does not make use of `tbbmalloc`. The user can enable the use of `tbbmalloc` by explicitly requesting it through defining in `make/local`:
+
+```
+TBB_LIBRARIES=tbb tbbmalloc tbbmalloc_proxy
+```
+
+Speed improvements have been observed primarily on MacOS, but no general advise can be given at the moment wether the `tbbmalloc` improves performance in a given configuration.
 
 # Requirements
 
@@ -21,6 +33,7 @@ The compiler support for the C++11 `thread_local` keyword for the major open-sou
 Known to work:
 - macOS R toolchain, clang 4, [see here](https://github.com/coatless/r-macos-rtools)
 - Apple's clang 9.1.0 (Xcode 9.1) on macOS High Sierra
+- Apple's clang 11.0.0 (Xcode 9.1) on macOS Mojave
 - g++ 6.4.0 from macports
 
 Should work:
@@ -35,8 +48,6 @@ With `clang` on linux there are issues during the linking step of programs which
 
 ## Windows
 
-Known NOT to work:
-- RTools for Windows with GNU g++ 4.9.1 compiles all code of a Stan program when threading is turned on, but the generated program terminates without sampling.
-
-Works for me:
+Known to work:
+- RTools 3.5 for Windows which uses mingw g++ 4.9.1 (since stan-math 2.20.0)
 - RTools 4.0 for Windows with a port of GNU g++ 8.2 see [here](https://github.com/stan-dev/rstan/wiki/Using-RStan-with-the-R-3.6.0-Prerelease-on-Windows) but that compiler can also be used with CmdStan 
