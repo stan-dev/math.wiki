@@ -10,13 +10,19 @@ In addition to making `stan-math` thread safe this also turns on parallel execut
 
 The Intel TBB library is used in stan-math since version 2.21.0. The Intel TBB library uses a threadpool internally and distributes work through a task-based approach. The tasks are dispatched to the threadpool via a the Intel TBB work-stealing scheduler. For example, whenever threading is enabled via `STAN_THREADS` the `map_rect` function in stan-math will use the `tbb::parallel_for` of the TBB. This will execute the work chunks given to `map_rect` with scheduling and thus load-balance CPU core utilization.
 
-For threaded programs memory allocation can become a performance bottleneck on some platforms. The Intel TBB provides with `tbbmalloc` as a replacement for the standard system calls for memory allocation. The `tbbmalloc` library can improve performance. By default stan-math does not make use of `tbbmalloc`. The user can enable the use of `tbbmalloc` by explicitly requesting it through defining in `make/local`:
+By default stan-math builds only the main `tbb` library by defining the `makefile` variable
+
+```
+TBB_LIBRARIES=tbb
+```
+
+The Intel TBB provides in addition to the main library memory allocators which are specifically designed to speedup threaded programs. These speedups have so far only been observed on MacOS systems for Stan programs such that on MacOS the default is set to
 
 ```
 TBB_LIBRARIES=tbb tbbmalloc tbbmalloc_proxy
 ```
 
-Speed improvements have been observed primarily on MacOS, but no general advise can be given at the moment wether the `tbbmalloc` improves performance in a given configuration.
+Users may override the default choices by defining `TBB_LIBRARIES` in the `make/local` file manually. Please refer to the [pull request](https://github.com/stan-dev/math/pull/1376) which merged the Intel TBB for further details on the performance evaluations.
 
 # Requirements
 
