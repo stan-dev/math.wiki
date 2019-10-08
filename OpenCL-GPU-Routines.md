@@ -90,20 +90,23 @@ Once you have done the above step, `runTests.py` should execute with the GPU ena
 ./runTests.py test/unit -f opencl
 ```
 
-## Integration with CmdStan
-Currently [gp3_example](https://github.com/bstatcomp/cmdstan/tree/gp3_example) branch of CmdStan has integrated OpenCL support. As of now the following OpenCL accelerated functions are supported, more will be added soon:
-* `cholesky_decompose`
-* `inverse`
-* `diagonal_multiply`
+## Using the OpenCL backend
 
-In order to use these functions through CmdStan you need to first download the appropriate branch. You can do this by running the folllowing command (you need to have [git](https://git-scm.com/downloads) installed beforehand):
-`git clone --recurse-submodules -b gp3_example https://github.com/bstatcomp/cmdstan.git`
+We currently have support for the following methods
 
-Then you need to create the make/local file in the CmdStan folder as explained [above](#setting-up-the-math-library-to-run-on-a-gpu).
-After that build the stan compiler by navigating to the CmdStan folder and running
-`make build`.
+- bernoulli_logit_glm
+- cholesky_decompose
+- categorical_logit_glm
+- gp_exp_quad_cov
+- mdivide_right_tri
+- mdivide_left_tri
+- multiplication
+- neg_binomial_2_log_glm
+- normal_id_glm
+- ordered_logistic_glm
+- poisson_log_glm
 
-An example model is provided in `examples/GP/`, which uses OpenCL Cholesky decomposition. You can check if your OpenCL configuration works by trying to build it.
+In cmdstan, an example model is provided in `examples/GP/`, which uses OpenCL Cholesky decomposition. You can check if your OpenCL configuration works by trying to build it.
 * Linux and MacOS: `make examples/GP/gp3`
 * Windows: `make examples/GP/gp3.exe`
 
