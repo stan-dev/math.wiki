@@ -48,6 +48,12 @@ The easiest way is to:
 2. Run the test. For example, it were the bernoulli test for reverse mode:
     `./runTests.py test/prob/bernoulli/bernoulli_00000_generated_v_test.cpp`
 
+An alternative to step 1, is to generate tests from a specific header file with a command such as:
+```
+./test/prob/generate_tests test/prob/normal/normal_cdf_test.hpp 100
+```
+The `test/prob/generate_tests` is the executable that generates these tests. It takes two arguments: the first is the header file that is used to generate the individual tests, and the second is the number of template instantiations within a single file. If that's larger, there are fewer files and the compile times take longer per file. We have this because certain compilers are unable to instantiate everything all at once.
+
 ## Why?
 
 Before getting into how to write a distribution test, I'll walk through some of the reasons why we built a framework for testing distribution functions.
