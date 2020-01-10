@@ -50,7 +50,7 @@ namespace stan {
 
     var foo(const var& x) {
       double a = x.val();
-      double fa = bar::foo(x_d);
+      double fa = bar::foo(a);
       double dfa_da = bar::d_foo(a);
       return precomp_v_vari(fa, x.vi_, dfa_da);
     }
