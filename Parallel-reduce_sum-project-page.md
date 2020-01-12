@@ -24,6 +24,8 @@ model {
 
 The exact slicing is not controlled by the user, but instead by the Intel TBB scheduler which controls what chunks of works are being executed.
 
+For the discussion describing how this design evolved, see [Parallel autodiff v3](https://discourse.mc-stan.org/t/parallel-autodiff-v3/12474).
+
 # Example Stan Program
 
 Here is an example Stan program which performs inference for a hierarchical Poisson model. The program simulates its own data and calculates the likelihood with different ways of parallelism which is control by the `method` switch part of the data:
@@ -35,9 +37,12 @@ Here is an example Stan program which performs inference for a hierarchical Pois
 - `method=4`: Using map_rect
 - `method=5`: Simple serial evaluation
 
-- poisson-hierarchical-scale-v3D.stan
-- user_header.hpp
-- example.data.R
+Note that the grainsize is a tuning parameter for the Intel TBB which controls the minimal chunking size.
+
+Example files:
+
+- [poisson-hierarchical-scale-v3C.stan](https://discourse.mc-stan.org/uploads/short-url/g6RUQrdBWInzOmLxC65Yr5pT8na.stan)
+- [user_header.hpp](https://discourse.mc-stan.org/uploads/short-url/dOoyisT316QLF9gLoiIedeekTur.hpp)
 
 # Things Left Todo
 
