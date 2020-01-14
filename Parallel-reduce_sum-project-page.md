@@ -63,8 +63,8 @@ At the moment the prototype lacks some generality in terms of what types can be 
    * `T=std::vector<var>` => its value is a `std::vector<double>` and we return a `std::vector<var>` which is initialized to the values given as vector argument
    * `T=std::vector<std::vector<var>>` => its value is a `std::vector<std::vector<double>>` and we return a `std::vector<std::vector<var>>` which is initialized to the values given as vector of vector argument
 
+- generalise the code to use `...` parameter packs to allow for a flexible number of arguments
+
+- generalise the input types of the shared arguments to be any type, i.e. to remove the restriction that things need to be arrays
+
 The basic structure is already in a good shape, I think.
-
-Due to my limitations in C++ meta-fu, all arguments have to be vectors (but these can contain scalars or Eigen structures). However, it should be possible to allow the shared arguments to be of any type. Only the sliced argument should probably stay a vector for simplicity.
-
-Finally, the source code right now supports up to 4 shared arguments which are optional (so 2 or 3 argument functors are also supported). The way this is coded is not super-nice and we should attempt to replace this with an approach using the `...` argument packs from C++11.
