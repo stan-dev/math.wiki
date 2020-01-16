@@ -46,6 +46,8 @@ Example files:
 
 # Things Left Todo
 
+Warning: Starting from here this wiki page is outdated as Ben refactored the code massively.
+
 At the moment the prototype lacks some generality in terms of what types can be processed. This is due to not general enough meta programs. However, the code itself should work for any types. It can easily be that some meta programs already exist somewhere in Stan Math which I am not aware of.
 
 - `value_type<T>`: This meta program needs improvement. It's intended behavior is to return the type `T` in the same structure as given, but `var` should be replaced with `double` (and `int` should stay `int`. Examples:
