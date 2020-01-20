@@ -73,27 +73,4 @@ Example files:
 
 # Things Left Todo
 
-Warning: Starting from here this wiki page is outdated as Ben refactored the code massively.
-
-At the moment the prototype lacks some generality in terms of what types can be processed. This is due to not general enough meta programs. However, the code itself should work for any types. It can easily be that some meta programs already exist somewhere in Stan Math which I am not aware of.
-
-- `value_type<T>`: This meta program needs improvement. It's intended behavior is to return the type `T` in the same structure as given, but `var` should be replaced with `double` (and `int` should stay `int`. Examples:
-   * `T=var` => `value_type<T>::type = double`
-   * `T=std::vector<var>` => `value_type<T>::type = std::vector<double>`
-   * `T=std::vector<std::vector<var>>` => `value_type<T>::type = std::vector<std::vector<double>>`
-   * etc.
-
-- `instantiate_from_value`: This function needs to be generalized and work such that if given as argument `const value_type<T>::type& value` it is expected to return a newly instantiated copy as the original type `T`. So a few examples:
-   * `T=var` => its value is a `double` and we return a `var` which is initialized to the value given as argument
-   * `T=std::vector<var>` => its value is a `std::vector<double>` and we return a `std::vector<var>` which is initialized to the values given as vector argument
-   * `T=std::vector<std::vector<var>>` => its value is a `std::vector<std::vector<double>>` and we return a `std::vector<std::vector<var>>` which is initialized to the values given as vector of vector argument
-
-- generalise the input types of the shared arguments to be any type, i.e. to remove the restriction that things need to be arrays
-
-- `local_operands_and_partials<T>` should be implemented in two flavors:
-   * if `is_constant<T>` is true, then the implementation can leverage that the operand is not being autodiffed against
-   * otherwise the implementation needs to carefully manage local copies as done in the code
-
-- generalise the code to use `...` parameter packs to allow for a flexible number of arguments
-
-The basic structure is already in a good shape, I think.
+Add the stanc3 interface so we can test this in a larger setting
