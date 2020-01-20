@@ -26,6 +26,33 @@ The exact slicing is not controlled by the user, but instead by the Intel TBB sc
 
 For the discussion describing how this design evolved, see [Parallel autodiff v3](https://discourse.mc-stan.org/t/parallel-autodiff-v3/12474).
 
+# Stan Language
+
+The `reduce_sum` targets the Stan signatures as
+
+```stan
+
+// f is the reducer function
+real f(int start, int end, sliced_type sub_slice_container, ...);
+
+// parallel reduce
+real reduce_sum( (int, int, sliced_type, ...):real f, int grainsize, sliced_type large_container, ...);
+
+```
+
+So the user passes in a reducer function `f`, a grainsize (telling the TBB what is a sensible blocking size),  a large container over which the reduce is performed and shared arguments of any Stan admissible type. Currently the restriction used for the `slice_type` is that it must be an array which may contain any other type. So these are admissible for the `sliced_type`:
+
+- `real[num_jobs]`
+- `int[num_jobs]`
+- `real[num_jobs,nested_dimension]`
+- `matrix[rows, cols][num_jobs]`
+- `vector[rows][num_jobs]`
+- `row_vector[cols][num_jobs]`
+
+Thus we allow about anything for the `slice_type`, but excluding `vector`, `row_vector` or `matrix`.
+
+The shared arguments in `...` can be arbitrary many and these can be of any type.
+
 # Example Stan Program
 
 Here is an example Stan program which performs inference for a hierarchical Poisson model. The program simulates its own data and calculates the likelihood with different ways of parallelism which is control by the `method` switch part of the data:
