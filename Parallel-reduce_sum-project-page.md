@@ -22,7 +22,7 @@ model {
                         shared_arg1, ..., shared_argN);
    // the above is equivalent to
    // target += user_lpdf(1, size_of(slice_argument), sliced_argument,
-                          shared_arg1, ..., shared_argN);
+   //                     shared_arg1, ..., shared_argN);
 }
 ```
 
