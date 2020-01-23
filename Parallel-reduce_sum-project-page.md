@@ -6,19 +6,23 @@ The targeted usage in a Stan user program is conceptually like:
 
 ```stan
 functions {
-   real user_lpdf(int start, int end, real[] sub_slice, real[] shared_arg1, ..., int[] shared_argN) {
-      // calculate the lpdf for the sub-slice of data given in sub_slice
-      // the shared arguments can be subsetted according to start and end index
-      // for example, if only group means of subsets of the data are needed as given by start...end
+   real user_lpdf(int start, int end, real[] sub_slice,
+                 real[] shared_arg1, ..., int[] shared_argN) {
+      // calculate the lpdf for the sub-slice of data given in
+      // sub_slice;  shared arguments can be subsetted according to start
+      // and end index;  for example, if only group means of subsets
+      // of the data are needed as given by start...end
       return slice_lpdf;
    }
 }
 ...
 
 model {
-   target += reduce_sum(user_lpdf, sliced_argument, shared_arg1, ..., shared_argN);
+   target += reduce_sum(user_lpdf, sliced_argument,
+                        shared_arg1, ..., shared_argN);
    // the above is equivalent to
-   // target += user_lpdf(1, size_of(slice_argument), sliced_argument, shared_arg1, ..., shared_argN);
+   // target += user_lpdf(1, size_of(slice_argument), sliced_argument,
+                          shared_arg1, ..., shared_argN);
 }
 ```
 
@@ -36,7 +40,8 @@ The `reduce_sum` targets the Stan signatures as
 real f(int start, int end, sliced_type sub_slice_container, ...);
 
 // parallel reduce
-real reduce_sum( (int, int, sliced_type, ...):real f, int grainsize, sliced_type large_container, ...);
+real reduce_sum(real(int, int, sliced_type, ...) f,
+                int grainsize, sliced_type large_container, ...);
 
 ```
 
