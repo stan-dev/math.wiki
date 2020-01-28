@@ -59,7 +59,7 @@ clinfo -l
 #  `-- Device #1: GeForce GTX 1080 Ti
 ```
 
-2. In the top level of the math library, open a text file called make/local. if it does not exist, create one.
+2. In the top level of the math library, open a text file called make/local. If you are using OpenCL functionalities via Cmdstan, you can also open the text file in the make folder of Cmdstan (cmdstan/make/local). If it does not exist, create one.
 3. Add these lines to the make/local file:
 
 ```bash
