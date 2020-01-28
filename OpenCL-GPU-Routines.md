@@ -111,6 +111,8 @@ TODO(Rok): provide example models for GLMs and GP
 ## Troubleshooting
 
 If you see the following error: 
-`clBuildProgram CL_OUT_OF_HOST_MEMORY: Unknown error -6` 
+```
+clBuildProgram CL_OUT_OF_HOST_MEMORY: Unknown error -6
+``` 
 you have most likely run of out available memory. OpenCL kernels are compiled just-in-time at the start of any OpenCL-enabled Stan/Stan Math program and thus may require more memory than when running without CPU support. If several CmdStan processes are started at the same time each process needs that memory for a moment. If there is not enough memory to compile OpenCL kernels, you will experience this error. Try running your model with less processes. Upgrading your GPU driver may also reduce the RAM usage for OpenCL kernel compilation.
 
