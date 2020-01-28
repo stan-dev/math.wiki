@@ -94,17 +94,17 @@ Once you have done the above step, `runTests.py` should execute with the GPU ena
 
 We currently have support for the following methods
 
-- bernoulli_logit_glm
+- bernoulli_logit_glm_lpmf
 - cholesky_decompose
-- categorical_logit_glm
+- categorical_logit_glm_lpmf
 - gp_exp_quad_cov
 - mdivide_right_tri
 - mdivide_left_tri
 - multiplication
-- neg_binomial_2_log_glm
-- normal_id_glm
-- ordered_logistic_glm
-- poisson_log_glm
+- neg_binomial_2_log_glm_lpmf
+- normal_id_glm_lpdf
+- ordered_logistic_glm_lpmf
+- poisson_log_glm_lpmf
 
 TODO(Rok): provide example models for GLMs and GP
 
