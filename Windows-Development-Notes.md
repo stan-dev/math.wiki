@@ -42,9 +42,11 @@ make: 'test/unit/math/rev/core/var_test.exe' is up to date.
 
 If the test suite isn't built first, client code using numerical integration routines such as `integrate_ode_bdf` may fail to link because the static libraries haven't been built yet. Obviously these files and directories would need to be added to the downstream project makefile's LDLIBS variable, or equivalent.
 ```
-$ make lib/sundials_4.1.0/lib/libsundials_cvodes.a lib/sundials_4.1.0/lib/libsundials_nvecserial.a
-make: 'lib/sundials_4.1.0/lib/libsundials_cvodes.a' is up to date.
-make: 'lib/sundials_4.1.0/lib/libsundials_nvecserial.a' is up to date.
+$ PYTHON2=python2 make lib/sundials_5.1.0/lib/libsundials_cvodes.a lib/sundials_5.1.0/lib/libsundials_idas.a lib/sundials_5.1.0/lib/libsundials_kinsol.a lib/sundials_5.1.0/lib/libsundials_nvecserial.a
+make: 'lib/sundials_5.1.0/lib/libsundials_cvodes.a' is up to date.
+make: 'lib/sundials_5.1.0/lib/libsundials_idas.a' is up to date.
+make: 'lib/sundials_5.1.0/lib/libsundials_kinsol.a' is up to date.
+make: 'lib/sundials_5.1.0/lib/libsundials_nvecserial.a' is up to date.
 ```
 The Intel Thread Building Blocks dynamic library is also required. Note, the `tbb` folder will be created during this process. Note the alternate `make` executable.
 ```
