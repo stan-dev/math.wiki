@@ -106,6 +106,6 @@ We currently have support for the following methods
 - ordered_logistic_glm
 - poisson_log_glm
 
-TODO: provide example models for GLM and GP
+TODO(Rok): provide example models for GLMs and GP
 
 
