@@ -73,8 +73,8 @@ Note that the grainsize is a tuning parameter for the Intel TBB which controls t
 
 Example files:
 
-- [poisson-hierarchical-scale-v3C.stan](https://discourse.mc-stan.org/uploads/short-url/g6RUQrdBWInzOmLxC65Yr5pT8na.stan)
-- [user_header.hpp](https://discourse.mc-stan.org/uploads/short-url/dOoyisT316QLF9gLoiIedeekTur.hpp)
+- [poisson-hierarchical-scale-v3F.stan (3.8 KB)](https://discourse.mc-stan.org/uploads/short-url/5sIf2mv18iir6bLjEwxluPlXJru.stan)
+- [parallel_reduce-v3F.hpp (3.0 KB)](https://discourse.mc-stan.org/uploads/short-url/5hKzxFfjOZG9cyX3Jz09olvCPjO.hpp)
 
 # Things Left Todo
 
