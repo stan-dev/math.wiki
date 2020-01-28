@@ -106,8 +106,6 @@ We currently have support for the following methods
 - ordered_logistic_glm
 - poisson_log_glm
 
-In cmdstan, an example model is provided in `examples/GP/`, which uses OpenCL Cholesky decomposition. You can check if your OpenCL configuration works by trying to build it.
-* Linux and MacOS: `make examples/GP/gp3`
-* Windows: `make examples/GP/gp3.exe`
+TODO: provide example models for GLM and GP
 
 
