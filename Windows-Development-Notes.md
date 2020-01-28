@@ -50,6 +50,6 @@ make: 'lib/sundials_5.1.0/lib/libsundials_nvecserial.a' is up to date.
 ```
 The Intel Thread Building Blocks dynamic library is also required. Note, the `tbb` folder will be created during this process. Note the alternate `make` executable.
 ```
-$ mingw32-make lib/tbb/tbb.dll
+$ PYTHON2=python2 mingw32-make lib/tbb/tbb.dll
 ```
 Rather than using `rpath` for the final executable as would be done on Linux, the author recommends just copying the `tbb.dll` to the output folder of your program.
