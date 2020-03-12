@@ -71,10 +71,122 @@ Here is an example Stan program which performs inference for a hierarchical Pois
 
 Note that the grainsize is a tuning parameter for the Intel TBB which controls the minimal chunking size.
 
-Example files:
+Example model:
 
-- [poisson-hierarchical-scale-v3F.stan (3.8 KB)](https://discourse.mc-stan.org/uploads/short-url/5sIf2mv18iir6bLjEwxluPlXJru.stan)
-- [parallel_reduce-v3F.hpp (3.0 KB)](https://discourse.mc-stan.org/uploads/short-url/5hKzxFfjOZG9cyX3Jz09olvCPjO.hpp)
+```stan
+functions {
+  // runs reduce over the index range start to end. Mapping from
+  // data-index set to group indices pre-stored in gidx
+  real hierarchical_reduce(int start, int end, int[] y_slice, real[] log_lambda_group, int[] gidx) {
+    return poisson_log_lpmf(y_slice| log_lambda_group[gidx[start:end]]);   
+  }
+
+  // runs reduce over the index range start to end. Mapping from
+  // data-index set to group indices pre-stored in gidx
+  real hierarchical_grouped_reduce(int start, int end, real[] log_lambda_group_slice, int[] y, int[] gsidx) {
+    real lp = 0.0;
+    int terms = end - start + 1;
+    for(i in 1:terms) {
+      int gstart = gsidx[start + i - 1];
+      int gend = gsidx[start + i] - 1;
+      lp += poisson_log_lpmf(y[gstart:gend]| log_lambda_group_slice[i]);
+    } 
+    return lp;
+  }
+
+  // map-rect alterantive
+  vector mr_reduce(vector beta, vector log_lambda, real[] xr, int[] xi) {
+    real lp = poisson_log_lpmf(xi| log_lambda[1]);
+    return [lp]';
+  }
+}
+data {
+  int<lower=0> N;
+  int<lower=0> G;
+  int<lower=0> grainsize;
+  int<lower=0,upper=5> method;
+} 
+transformed data {
+  real true_log_lambda = log(5.0); 
+  real true_tau = log(10)/1.96;
+  int y[N*G];
+  int yg[G,N];
+  real xr[G,0];
+  int gidx[N*G]; 
+  int gsidx[G+1]; 
+  int start[G];
+  int end[G];
+  int group[G];
+  vector[0] theta_dummy;
+
+  print("Simulating problem size: G = ", G, "; N = ", N);
+  if (method == 0) {
+    print("Using parallel reduce TBB with grainsize = ", grainsize);
+  } else if (method == 1) {
+    print("Using reduce function without parallelization.");
+  } else if (method == 2) {
+    print("Using parallel grouped reduce TBB with grainsize = ", grainsize);
+  } else if (method == 3) {
+    print("Using grouped reduce function without parallelization.");
+  } else if (method == 4) {
+    print("Using map_rect.");
+  } else if (method == 5) {
+    print("Using serial evaluation only.");
+  }
+
+  for(g in 1:G) {
+    real lambda_group = lognormal_rng(true_log_lambda, true_tau);
+    int elem = 1;
+    group[g] = g;
+    start[g] = (g-1) * N + 1;
+    end[g] = g * N;
+    gsidx[g] = start[g];
+    gsidx[g+1] = end[g]+1;
+    for(i in start[g]:end[g]) {
+      y[i] = poisson_rng(lambda_group);
+      yg[g,elem] = y[i];
+      gidx[i] = g;
+      elem += 1; 
+    }
+  }
+}
+parameters { 
+  real log_lambda;
+  real<lower=0> tau; 
+  vector[G] eta;
+}
+model {
+  real log_lambda_group[G] = to_array_1d(log_lambda + eta * tau);
+  //vector[G] log_lambda_group_vec = to_vector(log_lambda_group) ;
+  real lpmf = 0;
+
+  if (method == 0) {
+    lpmf = reduce_sum(hierarchical_reduce, y, grainsize, log_lambda_group, gidx);
+  } else if (method == 1) {
+    lpmf = hierarchical_reduce(1, N*G, y, log_lambda_group, gidx);
+  } else if (method == 2) {
+    lpmf = reduce_sum(hierarchical_grouped_reduce, log_lambda_group, grainsize, y, gsidx);
+  } else if (method == 3) {
+    lpmf = hierarchical_grouped_reduce(1, G, log_lambda_group, y, gsidx);
+  } else if (method == 4) {
+      vector[1] log_lambda_group_tilde[G];
+      for(g in 1:G)
+        log_lambda_group_tilde[g,1] = log_lambda_group[g];
+      lpmf = sum(map_rect(mr_reduce, theta_dummy, log_lambda_group_tilde, xr, yg));
+  } else if (method == 5) {
+      lpmf = poisson_log_lpmf(y| log_lambda_group[gidx]);
+  }
+
+  target += lpmf;
+  target += normal_lpdf(log_lambda|0,1);
+  target += normal_lpdf(tau|0,1);
+  target += normal_lpdf(eta|0,1);
+}
+generated quantities {
+  real msq_log_lambda = square(true_log_lambda - log_lambda);
+  real msq_tau = square(true_tau - tau);
+}
+```
 
 # Things Left Todo
 
