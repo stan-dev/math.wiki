@@ -41,7 +41,7 @@ real f(int start, int end, sliced_type sub_slice_container, ...);
 
 // parallel reduce
 real reduce_sum(real(int, int, sliced_type, ...) f,
-                int grainsize, sliced_type large_container, ...);
+                sliced_type large_container, int grainsize, ...);
 
 ```
 
