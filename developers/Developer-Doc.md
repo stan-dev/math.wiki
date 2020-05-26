@@ -10,7 +10,7 @@ This wiki is a work in progress. If you have suggestions, please update the wiki
 - [Licensing](#licensing)
 - [Contributing](#contributing)
 - [Code Review Guidelines](#code-review-guidelines)
-- [Building and Running Tests (makefile documentation)](#building-and-running-tests)
+- [Writing, Building and Running Tests (makefile documentation)](#building-and-running-tests)
 - [Questions](#questions)
 
 -----------------
@@ -149,21 +149,18 @@ Feel free to review a narrow part of the pull request. By that, I mean one of th
     3. **Approve**. Finalize the pull request with "Approve" when the pull request is ready to be merged. If you're looking at the whole pull request, then feel free to approve when it's ready. If you're only looking at a part of the pull request, please do not approve. One of the core Math developers will coordinate the different reviewers and approve based on the feedback.
 
 
-# Building and Running Tests
-
-**Nota bene:** these build instructions are not in the released version yet. This is for the `develop` branch (post v2.18.0. Prior to this, the build instructions are similar, but not identical.
+# Writing, Building and Running Tests
 
 ## Overview
 
-The Math library is designed as a header-only library. Everything is included in a single translation unit.
+Everything in Stan math is included in a single translation unit. Some of the external libraries require libraries to be linked in. These are:
 
-Some of the external libraries require libraries to be linked in. These are:
-
+- Intel Threading Building Blocks (also known as Intel oneTBB)
 - SUNDIALS for ordinary differential equations solving
 - Boost MPI
 - OpenCL
 
-Within the Math library, the only build targets are the tests (there are no other executables to build directly from Math). The makefile can be used to build other C++ executables, with all the correct compiler flags for Math.
+Within the Math library, the only build targets are the tests. The makefile can be used to build other C++ executables, with all the correct compiler flags for Math. You can also use the `standalone` make feature of the Math library. See [here](https://github.com/stan-dev/math#installation).
 
 ## Makefile Variables
 
@@ -230,6 +227,30 @@ For debugging, there's a useful target for printing Stan variables. It's `print-
 > make print-CXX
 CXX = clang++
 ```
+
+## Writing Tests
+
+We use the GoogleTest (also sometimes named GTest) framework for writing tests and GnuMake and Python for running them. We mostly rely on the `EXPECT_*` macros for non-fatal assertion. These macros are used throughout the tests to test for expected behaviour. See [link](https://github.com/google/googletest/blob/master/googletest/docs/primer.md#assertions) for an overiew of the macros provided by the GTEST library. 
+
+We extended the GTest macros with the following macros for simplified testing of expected values in Eigen matrices, vector and row vectors and also std::vector:
+
+For matrices of doubles:
+- `EXPECT_MATRIX_EQ(A,B)` which tests for elementwise equality of A and B using `EXPECT_EQ`
+- `EXPECT_MATRIX_FLOAT_EQ(A,B)` which tests for elementwise equality of A and B using `EXPECT_FLOAT_EQ`
+- `EXPECT_MATRIX_NEAR(A, B, DELTA)`  which tests if the elementwise difference of A and B is larger than DELTA using `EXPECT_NEAR`
+
+For matrices of other types:
+- `EXPECT_TYPED_MATRIX_EQ(A, B, type)`  which tests for elementwise equality of A and B using `EXPECT_EQ`, where the elements are of the provided type
+- `EXPECT_TYPED_MATRIX_EQ(A, B, type)` tests if the elementwise difference of A and B is larger than DELTA using `EXPECT_NEAR`, where the elements are of the provided type
+
+For std::vectors:
+- `EXPECT_STD_VECTOR_FLOAT_EQ(A, B)` which tests for elementwise equality of A and B using `EXPECT_FLOAT_EQ`
+
+Exceptions:
+- `EXPECT_THROW_MSG(expr, T_e, msg)` which tests if the expression throws the expected exception with the expected message.
+- `EXPECT_THROW_MSG_WITH_COUNT(expr, T_e, msg, count)` which tests if the expression throws the expected exception with a specific number of occurrences of the expected message in the throw message.
+
+Their implementation can be found [here](https://github.com/stan-dev/math/blob/develop/test/unit/util.hpp). 
 
 ## Building Tests
 
