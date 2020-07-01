@@ -1,1 +1,0 @@
-Content superseded by [Testing: Autodiff](https://github.com/stan-dev/stan/wiki/Testing:-Autodiff)
