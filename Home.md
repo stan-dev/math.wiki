@@ -1,23 +1,29 @@
-Welcome to the **Stan Math Library** (**Math**). The Math library is a C++ automatic differentiation library. It is designed to be usable, extensive and extensible, efficient, scalable, stable, portable, and redistributable in order to facilitate the construction and utilization of algorithms that utilize derivatives.
+This is the Wiki for the Stan math library.  
+
+## Licensing 
 
 The Stan Math Library is licensed under the [new BSD license](https://github.com/stan-dev/math/blob/develop/LICENSE.md).
 
-This wiki is meant for two audiences: users and developers. It is currently a work in progress. Please feel free to edit the pages or make suggestions on our [forums](http://discourse.mc-stan.org).
+## Quick start for library users
 
-## Quick Navigation
+If you just want to use the Stan math library, see the [Quick Start Guide](https://github.com/stan-dev/math/wiki/Quick-Start)
 
-| User Resources                                  | Developer Resources                                  |
-|-------------------------------------------------|------------------------------------------------------|
-| How to use the Stan Math Library.               | Implementation details and how to contribute.        |
-| [Quick Start](Quick-Start)                      | [Developer Doc](Developer-Doc)                       |
-|                                               | [Updating Libraries](Updating-Libraries)             |
+## API documentation
 
+* [Math library C++ API documentation](https://mc-stan.org/math)
 
+## Stan forums
 
-## Questions?
+For general questions about Stan in general or the math library in particular, from either a user or developer perspective, please use the 
 
-If you have any questions, please feel free to ask on the [Stan forums](http://discourse.mc-stan.org).
+* [Stan Forums](https://discourse.mc-stan.org)
 
-Additional resources:
-- arXiv paper describing implementation details for reverse-mode: "[The Stan Math Library: Reverse-Mode Automatic Differentiation in C++](https://arxiv.org/abs/1509.07164)"
-- C++ doxygen documentation: <http://mc-stan.org/math/>
+## Developer information
+
+Information for developers can be found on the
+
+* Top-level [Stan Developer Wiki](https://github.com/stan-dev/stan/wiki)
+
+## Reference
+
+* arXiv paper describing implementation details for reverse-mode autodiff: [The Stan math library: Reverse-mode automatic differentiation in C++](https://arxiv.org/abs/1509.07164)
