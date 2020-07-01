@@ -1,1 +1,0 @@
-Content moved to Stan wiki [Testing: Autodiff](https://github.com/stan-dev/stan/wiki/Testing:-Autodiff)
