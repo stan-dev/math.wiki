@@ -1,1 +1,0 @@
-Moved content to:  https://github.com/stan-dev/math/wiki/Dependency-Checklist-for-the-Intel-TBB
