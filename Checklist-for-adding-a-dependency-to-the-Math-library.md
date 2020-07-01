@@ -1,1 +1,0 @@
-Content moved to Stan wiki [Developer process overview](https://github.com/stan-dev/stan/wiki/Developer-process-overview)
