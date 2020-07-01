@@ -1,1 +1,0 @@
-Content moved to Stan Wiki: [Contributing new functions to Stan](https://github.com/stan-dev/stan/wiki/Contributing-New-Functions-to-Stan).
