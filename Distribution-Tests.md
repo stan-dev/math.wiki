@@ -1,1 +1,0 @@
-Content moved to:  https://github.com/stan-dev/stan/wiki/Testing:-Probability-functions
