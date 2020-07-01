@@ -1,1 +1,0 @@
-Content moved to quick start wiki: https://github.com/stan-dev/math/wiki/Quick-Start
