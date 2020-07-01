@@ -1,1 +1,0 @@
-Content moved to Stan wiki: [Stan Licensing](https://github.com/stan-dev/stan/wiki/Stan-Licensing).
