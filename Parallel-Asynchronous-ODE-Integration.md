@@ -1,1 +1,0 @@
-content moved to issue:  https://github.com/stan-dev/math/issues/1958
