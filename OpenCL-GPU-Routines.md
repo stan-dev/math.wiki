@@ -1,1 +1,1 @@
-This page has moved to: https://github.com/stan-dev/math/wiki/Quick-Start#enabling-gpus
+This page has moved to: http://mc-stan.org/math/opencl_support.html
