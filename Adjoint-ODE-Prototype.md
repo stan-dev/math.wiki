@@ -1,5 +1,7 @@
 The adjoint ODE prototype is scheduled for an experimental evaluation phase until Easter (beginning of April 2021). The current design doc for this feature [can be found here](https://github.com/stan-dev/design-docs/pull/37). The PR of the prototype [is here](https://github.com/stan-dev/math/pull/1905). The current plan as of 9th of March is to finish coding off this feature during April based on the feedback gathered from users. Should everything work out as planned, then we can use this function starting with the mid May Stan version.
 
+The implementation in Stan Math is based on the CVODES library. Hence, a good ressource on the method and the exposed control parameters is the [CVODES user guide](https://computing.llnl.gov/sites/default/files/public/cvs_guide-5.7.0.pdf).
+
 # Installing & running the prototype
 
 We have an experimental version of cmdstan prepared which can be used easily with `cmdstanr`:
