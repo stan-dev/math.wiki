@@ -44,7 +44,8 @@ We would like to better understand the adjoint ODE method in order to integrate 
 
 - get feedback on how the new method performs on (large) user problems
 - gain experience on the control parameters
-- find out if some control parameters are not useful
+- find out if some control parameters are useful
+- find out if some control parameters are **not** useful
 - get feedback on the utility of the simplified interface `ode_adjoint_tol`
    * Should we keep this function?
    * Did the defaults set for the control parameters work well for the problem at hand?
