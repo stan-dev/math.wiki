@@ -4,7 +4,7 @@ The implementation in Stan Math is based on the CVODES library. Hence, a good re
 
 # Installing & running the prototype
 
-We have an experimental version of cmdstan prepared which can be used easily with `cmdstanr`:
+We have an experimental version of cmdstan prepared which can be used easily with `cmdstanr` [from here](https://github.com/rok-cesnovar/cmdstan/releases/download/adjoint_ODE_v2/cmdstan-ode-adjoint-v2.tar.gz):
 
 ```R
 library(cmdstanr)
